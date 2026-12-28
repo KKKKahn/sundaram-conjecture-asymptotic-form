@@ -1,0 +1,2319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=1.8cm,right=1.8cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginDocument{\renewcommand{\setminus}{\mathbin{\backslash}}}
+\title{An Asymptotic Form of Sundaram's Conjecture}
+\author{Lijie Yang\\Shenzhen University, Shenzhen, China\\Email: ylj.kahn@gmail.com}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+Order the partitions of \(n\) by increasing lexicographic order after
+padding with zeros, and for \(\lambda,\mu\vdash n\) put
+\(S_\lambda(\mu)=\sum_{\nu\le\mu}\chi^\lambda(\nu)\), the partial row
+sum of the character table of \(S_n\) over the initial segment ending at
+\(\mu\). Sundaram conjectured that \(S_\lambda(\mu)\ge0\) for all
+\(\lambda,\mu\). We prove an asymptotic form of this conjecture, in
+three parts. First, the hook row \(h_n=(2,1^{n-2})\) satisfies
+\(S_{h_n}(\mu)\ge2\) for every \(n\ge5\) and every \(\mu\), with
+equality at \(\mu=h_n\); the bound is sharp and fails for \(n=3,4\),
+where the minimum is \(1\). Second, away from the two boundary strips
+the partial sums are strictly positive: with
+\(r(\lambda)=1-\max(\lambda_1,\lambda'_1)/n\) there are absolute
+constants \(A,n_0\) such that \(r(\lambda)\ge A/\log n\) and
+\(n\ge n_0\) imply
+\(S_\lambda(\mu)/f^\lambda\ge r(\lambda)-o(r(\lambda))>0\) uniformly in
+\(\lambda\) and \(\mu\). Third, in the two boundary strips the partial
+sums strictly dominate the hook row: for every \(k(n)=o(n)\), all
+sufficiently large \(n\), all \(2\le k\le k(n)\), all \(\alpha\vdash k\)
+and all \(\mu\), \(S_{(n-k,\alpha)}(\mu)>S_{h_n}(\mu)\) and
+\(S_{(n-k,\alpha)'}(\mu)>S_{h_n}(\mu)\). Joining the strips to the
+interior at \(K(n)=\lfloor n/\sqrt{\log n}\rfloor\) gives an unspecified
+threshold \(N\) such that \(S_\lambda(\mu)\ge0\) for all \(\lambda,\mu\)
+and all \(n\ge N\). An independent exhaustive verification covers every
+row and every initial segment for \(n\le40\). The argument does not give
+an effective threshold, does not claim the conjecture at every finite
+rank, and does not assert a corresponding domination bound for the
+conjugate hook \((n-1,1)\).
+
+\medskip
+
+\noindent\textbf{Keywords:} symmetric group characters; partial character sums;
+Sundaram's conjecture; hook representations; normalised characters;
+asymptotic character estimates.
+
+\medskip
+
+\noindent\textbf{MSC 2020:} 05E10, 20C30, 05A17.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(\chi^\lambda\) be the irreducible character of the symmetric group
+\(S_n\) indexed by \(\lambda\vdash n\), evaluated at the conjugacy class
+of cycle type \(\nu\vdash n\). Order partitions by increasing
+lexicographic order of the parts, padding with zeros; thus \((1^n)\) is
+first and \((n)\) is last. This is the reverse lexicographic order in
+Sundaram's terminology. For \(\mu\vdash n\) set
+\[S_\lambda(\mu)=\sum_{\nu\le\mu}\chi^\lambda(\nu).\]
+
+{\itshape \textbf{Conjecture 1.1 (Sundaram {[}7, Conjecture 1{]}; see also
+{[}6{]}).} \(S_\lambda(\mu)\ge0\) for all \(\lambda,\mu\vdash n\) and
+all \(n\).\par}
+
+The order is part of the assertion: character estimates for another
+partial order do not substitute for estimates in this lexicographic
+order. Write \(f^\lambda=\chi^\lambda(1^n)\), \(h_n=(2,1^{n-2})\),
+\[r(\lambda)=1-\frac{\max(\lambda_1,\lambda'_1)}n,\qquad
+\kappa(\lambda)=\min(n-\lambda_1,n-\lambda'_1)=\kappa\ \text{in brief}.\]
+Thus \(r(\lambda)=\kappa(\lambda)/n\) measures the relative distance of
+\(\lambda\) from a single long row or a single long column. If
+\(\kappa(\lambda)=k\le n/2\) then \(\lambda\) has one of the two
+boundary forms \((n-k,\alpha)\) or \((n-k,\alpha)'\) with
+\(\alpha\vdash k\); we call these the long-row strip and the long-column
+strip. The remaining diagrams form the interior region.
+
+\section{Literature review}
+
+Sundaram formulated Conjecture 1.1 in terms of Schur positivity of
+reverse-lexicographic initial intervals of the character table, verified
+it computationally for \(n\le20\), and proved it for certain initial
+segments {[}7{]}; see also the related conjugacy-action work {[}6{]}.
+The conjecture was still recorded as open in 2025: Johnston, Kenepp,
+Nguyen, Paul, Schilling, Simone and Zhou note that Sundaram conjectured
+Schur positivity of all reverse-lexicographic initial intervals and
+proved it only for certain intervals, while their own results concern
+intervals in the immersion poset on partitions, a different order
+{[}4{]}. Results for the immersion order therefore do not imply
+Conjecture 1.1, and no published proof or disproof of the full
+conjecture was found in the literature searched for this paper.
+
+Two classical inputs from the asymptotic theory of symmetric-group
+characters are used in the interior region. The product weights \(x_j\)
+defined in Section 4 are the Thoma-type parameters familiar from the
+work of Vershik and Kerov {[}1{]} and from the character asymptotics of
+Féray and Śniady {[}2{]}; what is proved here is a uniform lower bound
+for lexicographic initial segments, not the parameters themselves. The
+exponential decay of normalised characters away from the boundary is
+Roichman's bound {[}3{]}, used in the support-size form stated in Lemma
+4.3. The Jucys--Murphy elements {[}5{]} supply the polynomial-scale
+approximation of Lemma 4.2. The hook-row and boundary-strip arguments
+are exact coefficient arguments: first-part block decomposition,
+injections between explicitly described finite objects, a binary
+factorisation of the block generating functions, truncated signed
+blocks, and a finite list of exactly verified coefficient certificates.
+No additional citation is needed for those finite manipulations, and the
+relocation maps and certificate recurrences are proved in the text
+rather than appealed to as external computational theorems.
+
+\section{Contributions and main
+theorems}
+
+We do not solve Conjecture 1.1 at every finite rank. We prove the
+following four statements, which together give its asymptotic form.
+
+{\itshape \textbf{Theorem 1.2 (hook row).} Let \(h_n=(2,1^{n-2})\) and \(n\ge5\).
+Then \(S_{h_n}(\mu)\ge2\) for every \(\mu\vdash n\), with equality at
+\(\mu=h_n\). The hypothesis \(n\ge5\) is necessary: \(S_{(2,1)}((3))=1\)
+and \(S_{(2,1^2)}((2,2))=1\).\par}
+
+{\itshape \textbf{Theorem 1.3 (interior positivity).} There exist absolute
+constants \(A\) and \(n_0\) such that for \(n\ge n_0\), every
+\(\lambda\vdash n\) with \(r(\lambda)\ge A/\log n\), and every
+\(\mu\vdash n\),
+\[\frac{S_\lambda(\mu)}{f^\lambda}\ge r(\lambda)-o(r(\lambda))>0,\]
+where the error term is uniform in \(\lambda\) and \(\mu\) in this
+range. In particular \(S_\lambda(\mu)>0\) throughout the region
+\(n-\max(\lambda_1,\lambda'_1)\ge An/\log n\). This is a positivity
+statement only: we do not prove that interior rows dominate the hook
+row, and no conclusion below depends on such a domination claim.\par}
+
+{\itshape \textbf{Theorem 1.4 (boundary strips).} Let \(k(n)=o(n)\). For all
+sufficiently large \(n\), all \(2\le k\le k(n)\), all
+\(\alpha\vdash k\), and all \(\mu\vdash n\),
+\[S_{(n-k,\alpha)}(\mu)>S_{h_n}(\mu),\qquad
+S_{(n-k,\alpha)'}(\mu)>S_{h_n}(\mu).\] The threshold is not made
+effective. The long-row half has an effective seed: the inequality holds
+whenever \(k\le n/128\) and \(n\ge2048\) (Proposition 5.3), and the
+general \(k(n)=o(n)\) form follows from the ratio bound
+\(q\le 8k/n+\sqrt{8/n}=o(1)\).\par}
+
+{\itshape \textbf{Theorem 1.5 (asymptotic Sundaram theorem).} There is an
+unspecified \(N\) such that \(S_\lambda(\mu)\ge0\) for all
+\(\lambda,\mu\vdash n\) and all \(n\ge N\). More precisely, at the scale
+\(K(n)=\lfloor n/\sqrt{\log n}\rfloor\) the cases
+\(\kappa(\lambda)\le1\) are handled directly, the strips
+\(2\le\kappa(\lambda)\le K(n)\) are covered by Theorem 1.4 together with
+Theorem 1.2, and the region \(\kappa(\lambda)>K(n)\) is covered by
+Theorem 1.3.\par}
+
+The three parts use different methods and are proved independently.
+Section 2 records the stable expansion used in both strips and the
+deficit layering. Section 3 proves Theorem 1.2. Section 4 proves Theorem
+1.3. Section 5 proves the long-row half of Theorem 1.4. Sections 6--9
+prove the long-column half: truncated blocks and coefficient lemmas
+(Section 6), the \(H_1\) bounds and the difference lemma at \(L=5\)
+(Section 7), the marked-coefficient error bound and the quantitative
+shift estimate (Section 8), and the assembly (Section 9). Section 10
+joins the regions, states the exact scope of the result, and describes
+the finite computations. Throughout, coefficients at negative indices
+are understood to be zero.
+
+\section{The stable expansion and deficit
+layering}
+
+Write \(\epsilon(\nu)=(-1)^{n-\ell(\nu)} =\prod_d(-1)^{(d-1)m_d(\nu)}\),
+where \(\ell(\nu)\) is the number of parts and \(m_d(\nu)\) the
+multiplicity of the part \(d\). Let \(\eta=+\) for the long-row form and
+\(\eta=-\) for the long-column form, with \(\epsilon_+(\nu)=1\) and
+\(\epsilon_-(\nu)=\epsilon(\nu)\). For a partition \(\rho\) (the marked
+cycle type) and an endpoint \(\tau\vdash n\) define the marked-cycle sum
+\[T_\rho^\eta(\tau)=\sum_{\nu\le\tau}\epsilon_\eta(\nu)
+\prod_{d\ge1}\binom{m_d(\nu)}{m_d(\rho)},\qquad
+A_j=T_{1^j}^+,\quad H_j=T_{1^j}^-.\] The hook character formula
+\(\chi^{h_n}(\nu)=\epsilon(\nu)(m_1(\nu)-1)\), proved as (3.1) below,
+gives \(S_{h_n}=H_1-H_0\).
+
+{\itshape \textbf{Lemma 2.1 (EXP).} Let \(\lambda=(n-k,\alpha)\) or
+\(\lambda=(n-k,\alpha)'\) with \(\alpha\vdash k\), and let \(\eta\) be
+the corresponding sign. Then for every endpoint \(\tau\),
+\[S_\lambda(\tau)=\sum_{i=0}^k(-1)^i\sum_{\rho\vdash k-i}
+\chi^{\alpha/(1^i)}(\rho)\,T_\rho^\eta(\tau),\] where terms with
+non-existent skew shape \(\alpha/(1^i)\) are read as zero.\par}
+
+\emph{Proof.} Apply the Jacobi--Trudi determinant to the Schur function
+\(s_{(n-k,\alpha)}\) and expand along the entries that involve the long
+first row. The determinant expansion gives, as an identity of symmetric
+functions,
+\[s_{(n-k,\alpha)}=\sum_{i=0}^k(-1)^i h_{\,n-k+i}\,s_{\alpha/(1^i)},\]
+where \(h_m\) is the complete homogeneous symmetric function and
+\(s_{\alpha/(1^i)}\) is the skew Schur function obtained by removing a
+vertical strip of \(i\) cells from the first column of \(\alpha\) (zero
+if the removal is impossible). We translate each summand through the
+Frobenius characteristic map. The product
+\(h_{\,n-k+i}s_{\alpha/(1^i)}\) is the characteristic of the
+representation induced from the trivial representation on \(n-k+i\)
+letters tensored with the skew representation of \(\alpha/(1^i)\) on
+\(k-i\) letters. Its character value at a class \(\nu\vdash n\) is
+computed by choosing which cycles of \(\nu\) are assigned to the skew
+factor: if the assigned cycles have type \(\rho\vdash k-i\), there are
+\(\prod_d\binom{m_d(\nu)}{m_d(\rho)}\) choices, the skew factor
+contributes \(\chi^{\alpha/(1^i)}(\rho)\), and the remaining cycles are
+absorbed by the complete symmetric function, which contributes \(1\) for
+every choice. Hence the value at \(\nu\) is
+\(\sum_{\rho\vdash k-i}\chi^{\alpha/(1^i)}(\rho) \prod_d\binom{m_d(\nu)}{m_d(\rho)}\).
+Summing over \(\nu\le\tau\) gives the \(\eta=+\) formula. For the
+conjugate shape,
+\(\chi^{\lambda'}(\nu)=\epsilon(\nu)\chi^\lambda(\nu)\), which changes
+only the background factor \(\epsilon_\eta\) and gives the \(\eta=-\)
+formula. Every term is indexed once, because the marked cycles and the
+unmarked remainder are recovered from their multiplicities. \(\square\)
+
+\textbf{Coefficient bounds and counting.} For every \(i\) and \(\rho\),
+\(|\chi^{\alpha/(1^i)}(\rho)|\le f^{\alpha/(1^i)}\le f^\alpha\): the
+first inequality is the trivial bound of a character value by the
+dimension, and the second is the injection from standard tableaux of the
+skew shape \(\alpha/(1^i)\) into standard tableaux of \(\alpha\)
+obtained by filling the removed vertical strip with \(1,\dots,i\) from
+top to bottom and adding \(i\) to every remaining entry. The unique term
+with \(\ell(\rho)=k\) is the principal term \(f^\alpha A_k\) in the row
+case and \(f^\alpha H_k\) in the column case. Layer the remaining terms
+by the length deficit \(b=k-\ell(\rho)\). The number \(N_b\) of pairs
+\((i,\rho)\) at deficit \(b\) satisfies
+\(N_b\le\sum_{a=0}^bp(a)\le2^b\), where \(p(a)\) is the partition
+function: subtracting \(1\) from every part of \(\rho\) gives a
+partition of \(b-i\), and \(p(a)\le2^{a-1}\) for \(a\ge1\). The layer
+\(b=1\) consists of exactly the two terms \((i,\rho)=(1,1^{k-1})\) and
+\((0,(2,1^{k-2}))\), and the layer \(b=k\) consists of the single term
+\(\ell(\rho)=0\). Consequently, in both strips,
+\[S_\lambda\ge f^\alpha\Bigl(\text{principal term}
+-\sum_{b=1}^{k-1}N_b\max_{\ell(\rho)=k-b}|T_\rho^\eta|
+-|T_\emptyset^\eta|\Bigr).\tag{2.1}\] Since \(f^\alpha\ge1\), it
+suffices to show that the bracket dominates the hook-row sum. The
+dependency order of the boundary proof is: EXP and (2.1); the long-row
+lemmas R1, R2, R3; the truncated-block lemmas C4/C5/C6, FB, P, QL, PL,
+LC, SM, then C9 and C10; the smoothing estimates P3 and P1; the \(H_1\)
+bounds and the difference lemma at \(L=5\); the marked error bound; the
+quantitative shift estimate and deficit propagation; and finally the
+assembly. Each step uses only earlier steps; the absence of a hidden
+cycle is checked again in Section 8.3 and Section 9.4. \#\# 3. The hook
+row
+
+\section{Block decomposition}
+
+For \(\nu\vdash n\) let \(\ell(\nu)\) be the number of parts and
+\(m_1(\nu)\) the multiplicity of \(1\). The hook character is
+\[\chi^{h_n}(\nu)=(-1)^{\,n-\ell(\nu)}(m_1(\nu)-1).\tag{3.1}\] Write
+\(S_n(\mu)=S_{h_n}(\mu)\). For general \(m\ge0\) and \(\tau\vdash m\) we
+extend \(S_m(\tau)\) by the same formula,
+\(S_m(\tau)=\sum_{\sigma\le\tau}(-1)^{m-\ell(\sigma)}(m_1(\sigma)-1)\);
+thus \(S_0(\emptyset)=-1\), \(S_1((1))=0\), \(S_2((2))=2\). Define the
+complete block sums
+\[C_k(n)=\sum_{\substack{\nu\vdash n\\ \nu_1\le k}}\chi^{h_n}(\nu)
+\qquad(k\ge1,\ n\ge0),\] so \(C_k(0)=-1\).
+
+{\itshape \textbf{Lemma 3.1 (first-part blocks).} If \(\mu=(a,\tau)\) with
+\(a\ge2\) and \(\tau\vdash n-a\), then
+\[S_n(\mu)=C_{a-1}(n)+(-1)^{a-1}S_{\,n-a}(\tau).\]\par}
+
+\emph{Proof.} Split \(\nu\le\mu\) according to the first part. Those
+with first part \(<a\) are exactly the partitions with \(\nu_1\le a-1\),
+contributing \(C_{a-1}(n)\). Those with first part \(a\) are
+\(\nu=(a,\sigma)\), \(\sigma\vdash n-a\), and \((a,\sigma)\le(a,\tau)\)
+if and only if \(\sigma\le\tau\) in padded lexicographic order. For
+\(a\ge2\), \(m_1(\nu)=m_1(\sigma)\) and \(\ell(\nu)=\ell(\sigma)+1\), so
+\(\chi^{h_n}(\nu)=(-1)^{a-1}\) times the corresponding summand of
+\(S_{n-a}(\tau)\). Summing gives the claim. \(\square\)
+
+If \(a=1\) then \(\mu=(1^n)\) and \(S_n(\mu)=n-1\).
+
+{\itshape \textbf{Lemma 3.2 (the case \(a=2\)).} For \(n\ge5\) and
+\(\mu=(2,\tau)\), \(S_n(\mu)\ge2\).\par}
+
+\emph{Proof.} By Lemma 3.1, \(S_n(\mu)=C_1(n)-S_{n-2}(\tau)\) and
+\(C_1(n)=n-1\), since only \(\nu=(1^n)\) contributes. Put \(m=n-2\ge3\);
+then \(\tau=(2^j,1^{m-2j})\) for some \(j\). The partitions
+\(\nu\le\tau\) are \((1^m)\) and \((2^i,1^{m-2i})\), \(1\le i\le j\),
+contributing \(m-1\) and \((-1)^i(m-2i-1)\) respectively. Pairing
+consecutive terms \((i=2r-1,2r)\), each pair summing to \(-2\), gives
+\(S_m(\tau)=m-1-j\) if \(j\) is even (the even case includes \(j=0\))
+and \(S_m(\tau)=j+1\) if \(j\) is odd. In both cases
+\(S_m(\tau)\le m-1=n-3\) (for \(j\) odd use \(2j\le m\) and \(m\ge3\)).
+Hence \(S_n(\mu)\ge(n-1)-(n-3)=2\). \(\square\)
+
+Equality in Theorem 1.2 at \(\mu=(2,1^{n-2})\) is the case \(j=0\)
+above.
+
+\section{Generating functions for the block
+sums}
+
+Counting partitions by part sizes, the \(r\) parts equal to \(1\)
+contribute a factor \((r-1)\) and each part \(i\ge2\) contributes a sign
+\((-1)^{i-1}\). Hence, with
+\[P_k(t)=\prod_{i=1}^k\frac1{1-(-1)^{i-1}t^i}
+=\sum_{s\ge0}\beta_k(s)t^s,\] we obtain
+\[\sum_{n\ge0}C_k(n)t^n=\frac{2t-1}{1-t}\,P_k(t),
+\qquad\text{so}\qquad
+C_k(n)=\sum_{s\le n-1}\beta_k(s)-\beta_k(n). \tag{3.2}\] We emphasise
+the factor \((2t-1)/(1-t)\): since
+\(\sum_{r\ge0}(r-1)t^r=(2t-1)/(1-t)^2\), any variant with \(t^2\) in the
+numerator describes the different quantity
+\(\sum_{s\le n-2}\beta_k(s)\), whose inequalities do not transfer to
+\(C_k\) (for instance \(C_3(3)=1\) while \(\sum_{s\le1}\beta_3(s)=2\)).
+
+{\itshape \textbf{Lemma 3.3 (nonnegative factorisation).} Write \(P_k=A_kU_k\)
+where \[A_k=\prod_{\substack{j\ \mathrm{odd}\\ j\le k/2}}(1+t^j),\qquad
+U_k=\prod_{\substack{i\ \mathrm{odd}\\ k/2<i\le k}}\frac1{1-t^i}
+\prod_{k/4<j\le k/2}\frac1{1-t^{4j}}.\] Then \(\beta_k(s)\ge0\) for all
+\(k,s\). We write \(a_s,u_n\) for the coefficients of \(A_k,U_k\), \(E\)
+for the set of exponents in \(U_k\), and, for \(k\ge3\), \(e_0=\min E\),
+the least odd integer \(>k/2\) (for \(k=2\), \(E=\{4\}\) and \(e_0=4\);
+the characterisation is used only for \(k\ge3\)). Objects counted by
+\(\beta_k\) are pairs \((S,\pi)\) with \(S\) a set of distinct odd
+integers \(\le k/2\) and \(\pi\) a partition with parts in \(E\).\par}
+
+\emph{Proof.} For even \(i=2j\), \(1/(1+t^{2j})=(1-t^{2j})/(1-t^{4j})\).
+If \(j\) is even the numerator cancels a denominator factor
+\(1-t^{4(j/2)}\); if \(j\) is odd it pairs with the factor \(1/(1-t^j)\)
+(note \(j\le k/2<k\)) to give \(1+t^j\). The remaining denominators are
+those displayed. \(\square\)
+
+For odd \(b\), \(P_b=P_{b-1}/(1-t^b)\), so (3.2) gives
+\[C_b(N)-C_b(N-b)=C_{b-1}(N)\qquad\text{for all }N. \tag{3.3}\] Also
+\(C_1(n)=n-1\), and from
+\((1-t^4)\frac{2t-1}{1-t}P_2(t)=-2t-3+\frac2{1-t}\) we get
+\(C_2(n)-C_2(n-4)=2\) for \(n\ge4\); with
+\(C_2(5),C_2(6),C_2(7),C_2(8)=2,4,4,3\) this yields \(C_2(n)\ge2\) for
+\(n\ge5\) and \(C_2(n)\ge3\) for \(n\ge7\).
+
+The assembly in Section 3.4 needs exactly the following four
+inequalities.
+
+{\itshape \textbf{Lemma L1.} \(C_k(n)\ge2\) for all \(k\ge1\), \(n\ge5\).\par}
+
+{\itshape \textbf{Lemma L2 (shift).} \(C_{b+2}(N+2)\ge C_b(N)+1\) for all odd
+\(b\ge1\), \(N\ge5\).\par}
+
+{\itshape \textbf{Lemma L3 (two-step monotonicity).} \(C_k(n)\ge C_k(n-2)\) for
+\(k\ge3\), \(n\ge7\). Equivalently, since
+\((1-t^2)\frac{2t-1}{1-t}P_k=(2t^2+t-1)P_k\), the coefficients of
+\((2t^2+t-1)P_k\) in degrees \(\ge7\) are nonnegative.\par}
+
+{\itshape \textbf{Lemma G (even-block growth).} For even \(a\ge4\), odd
+\(3\le b\le a-1\), and \(m\ge b\),
+\[C_{b-1}(m)+C_{a-1}(m+a-b)\le C_{a-1}(m+a).\] We require G only for
+\(b\ge3\); the case \(b=1\) in the assembly is treated separately using
+L2. The case \(a=b+1\) of G follows from (3.3) and L3: the difference is
+\(C_{b-1}(m+b+1)-C_{b-1}(m)\), a sum of two-step increments when
+\(b\ge5\), and \(C_2(m+4)-C_2(m)=2\) when \(b=3\). Thus G needs proof
+only for \(a\ge b+3\).\par}
+
+In addition the assembly uses a weak growth statement in place of a
+four-step growth lemma: writing
+\(D\beta_k(n)=C_k(n)-C_k(n-2)=\beta_k(n-1)+2\beta_k(n-2)-\beta_k(n)\),
+we need, for even \(a>b\ge4\) and \(m\ge b\),
+\[\sum_{i=0}^{b/2-1}D\beta_{a-1}(m+a-2i)\ge
+\begin{cases}2,&a-b=2,\\1,&a-b=4,\end{cases}\tag{3.4}\] the case
+\(a-b\ge6\) being supplied by L2 alone (see Section 3.4).
+
+\section{Proofs of L1, L3, the growth estimate, L2 and
+G}
+
+\paragraph{L3 and L1}
+
+Let \(D_a(s)=a_{s-1}+2a_{s-2}-a_s=[t^s](2t^2+t-1)A_k\) for \(s\ge1\), so
+that \[D\beta_k(n)=\sum_{s\ge1} u_{n-s}D_a(s)-u_n,\] the term \(s=0\),
+where \(D_a(0)=-1\), being exactly the displayed \(-u_n\); it is not
+subtracted twice.
+
+\textbf{\(A\)-side injection.} We claim \(a_n\le a_{n-1}+a_{n-2}\) for
+\(n\ge1\), hence \(D_a(s)\ge a_{s-2}\) for \(s\ge2\), with \(D_a(1)=0\),
+\(D_a(2)=3\), \(D_a(3)\ge1\) and \(D_a(e_0)\ge2\). Indeed, a subset
+\(S\) of odd integers \(\le k/2\) with sum \(n\) either contains \(1\),
+and deleting \(1\) gives a subset of sum \(n-1\), or has least element
+\(s\ge3\), and replacing \(s\) by \(s-2\) gives a subset of sum \(n-2\)
+whose least element \(t\) satisfies \(t+2\notin S'\); both maps are
+injective into disjoint copies. The bound \(D_a(e_0)\ge2\) follows
+since, writing \(e_0=2m+1\) with \(m\) the number of factors of \(A_k\),
+the first class of images at sum \(2m\) misses \(\{1,2m-1\}\) when
+\(m\ge2\) (and \(D_a(3)=2\) when \(m=1\)).
+
+\textbf{\(U\)-side injection.} Let \(M_n\) count \(E\)-partitions of
+\(n\) all of whose parts are divisible by \(4\). Classifying
+\(E\)-partitions by their least part: delete a part \(e_0\); replace a
+part \(e_0+2\) by \(e_0\); replace an odd least part \(e\ge e_0+4\) by
+\(e-2\in E\); the remaining class is exactly \(M_n\). The three image
+classes are disjoint (distinguished by the multiplicity and size of the
+least odd part), giving \(u_n-M_n\le u_{n-2}+u_{n-e_0}\). Moreover
+\(M_n\le u_{n-2}+u_{n-3}\): for a least part \(4j\) (\(k/4<j\le k/2\)),
+if \(2j-1\ge e_0\) split one \(4j\) into two parts \(2j-1\in E\),
+landing in weight \(n-2\) with exactly two odd parts, equal; if
+\(2j-1<e_0\), replace \(4j\) by the largest odd integer
+\(r_{\max}\le k\) (or by \(r_{\max}-2\) when the shift would be \(1\);
+the shift \(4j-r_{\max}\) lies in \(\{1,3\}\) since \(2j\le e_0-1\)),
+landing in weight \(n-3\) with exactly one odd part. The two image
+classes are disjoint and each map is reversible.
+
+The cases \(k=4,5\) are separate. Then \(A_k=1+t\), \(D_a(2)=3\),
+\(D_a(3)=2\) and \(D_a(s)=0\) for \(s\ge4\), so
+\(D\beta_k(n)=3u_{n-2}+2u_{n-3}-u_n\). The even parts in \(E\) consist
+only of \(8\) (\(E=\{3,8\}\) for \(k=4\) and \(E=\{3,5,8\}\) for
+\(k=5\)), so an object counted by \(M_n\) is composed of \(8\)'s alone;
+replacing one \(8\) by two \(3\)'s gives an object of weight \(n-2\)
+containing exactly two \(3\)'s, and the inverse is unique, hence
+\(M_n\le u_{n-2}\). The \(U\)-side injection below gives
+\(u_n-M_n\le u_{n-2}+u_{n-3}\), so \(u_n\le2u_{n-2}+u_{n-3}\) and
+therefore \(D\beta_k(n)\ge u_{n-2}+u_{n-3}\) for \(k=4,5\).
+
+For \(k\ge6\) we have \(e_0\ge5\), so the coefficients
+\(D_a(2),D_a(3),D_a(e_0)\) occur in distinct degrees and may be used
+separately. Combining, for \(k\ge6\) and every \(n\ge2\),
+\[D\beta_k(n)\ge u_{n-2}+u_{n-e_0}\ge0, \tag{3.5}\] using \(D_a(2)=3\),
+\(D_a(3)\ge1\), \(D_a(e_0)\ge2\) and \(D_a(s)\ge0\) for \(s\ge1\) to
+absorb \(-u_n\) via \(u_n\le u_{n-2}+u_{n-e_0}+M_n\) and
+\(M_n\le u_{n-2}+u_{n-3}\). This is L3 for \(k\ge4\). For \(k=3\),
+\((2t^2+t-1)P_3=(2t^3+3t^2-1)/((1-t^3)(1-t^4))\); multiplying the
+numerator by \(1+t^3+t^6+t^9\) shows the coefficient \(d_n\) satisfies
+\(d_{n+12}-d_n=4\) for \(n\ge2\), and
+\(d_5,\dots,d_{16}=3,4,1,2,4,4,4,3,4,7,5,3\), so \(d_n\ge1\) for
+\(n\ge5\). This proves L3.
+
+L1 follows: \(C_k(5),C_k(6)\ge2\) for \(k\ge3\) because \(\beta_k(s)\)
+for \(s\le6\) depends only on factors with \(i\le6\), and direct
+computation for \(k=3,4,5,6\) gives
+\((C(5),C(6))=(4,5),(4,3),(3,3),(3,4)\); L3 extends this to all
+\(n\ge5\), and \(k=1,2\) are explicit (Section 3.2). We also record the
+consequences \(C_k(n)\ge3\) for \(k\ge3\), \(n\ge6\), and for even
+\(k\), \(n\ge7\), from the same base values.
+
+\paragraph{A key injection and the growth
+estimate}
+
+{\itshape \textbf{Lemma 3.4.} For \(k\ge8\) and \(m\ge1\),
+\(\beta_k(m)\le\beta_k(m-1)+\beta_k(m-2)\); consequently
+\(D\beta_k(m)\ge\beta_k(m-2)\).\par}
+
+\emph{Proof.} Objects are pairs \((S,\pi)\) as in Lemma 3.3. If
+\(1\in S\), delete \(1\) (weight \(m-1\), image with \(1\notin S'\)). If
+\(1\notin S\) and \(S\ne\emptyset\), replace the least element \(s\ge3\)
+by \(s-2\) (weight \(m-2\), image characterised as in Section 3.3). If
+\(S=\emptyset\), apply the sub-injection \(u_m\le h''_{m-2}\), where
+\(h''\) counts objects with \(S\) a set of odd integers in \([3,k/2]\),
+and then adjoin \(1\) to \(S\) (weight \(m-1\), image with \(1\in S'\),
+disjoint from the first class). The sub-injection classifies \(\pi\) by
+its least part: an odd part \(e\ge e_0+2\) is replaced by \(e-2\) with
+\(S=\emptyset\); a part \(e_0\) is deleted and \(S=\{e_0-2\}\); a part
+\(4j\) (so \(\pi\) has only multiples of \(4\)) is split into two parts
+\(2j-1\) if \(2j-1\ge e_0\), and otherwise replaced by \(k-3\) (\(k\)
+even) or \(k-4\) (\(k\) odd) with \(S=\{3\}\), the shift being forced to
+\(3\) resp. \(1\) by the constraints on \(j\). The four image classes
+are pairwise disjoint, distinguished by \(S\) and by the odd parts of
+\(\pi\), and each map has an explicit inverse; the potentially colliding
+case \(e_0-2=3\) occurs only for \(k\in\{8,9\}\), where the last
+subclass is empty. \(\square\)
+
+\textbf{Growth estimate (3.4).} First \(\beta_k(s)\ge1\) for \(k\ge8\),
+\(s\ge3\): adding a part \(e_0\) injects \(\beta_k(s-e_0)\) into
+\(\beta_k(s)\), reducing to \(3\le s\le e_0+2\), where objects are
+exhibited directly (\(S=\{s\}\), \(\pi=\{s\}\), \(S=\{1,s-1\}\), or
+\(S=\{1\},\pi=\{e_0\}\) according to parity and size). For \(a\ge10\),
+Lemma 3.4 gives \(D\beta_{a-1}(n)\ge\beta_{a-1}(n-2)\ge1\) for
+\(n\ge5\), and (3.4) follows from the first one or two summands, the
+rest being nonnegative by L3. For \(a=6\) (\(k=5\)), (3.5) with
+\(E=\{3,5,8\}\) gives \(D\beta_5(n)\ge1\) for \(n\ge6\), since \(n-2\)
+or \(n-3\) is a nonnegative combination of \(3,5,8\). For \(a=8\)
+(\(k=7\)), (3.5) with \(E=\{5,7,8,12\}\) gives \(D\beta_7(n)\ge1\) for
+\(n\ge10\) (the single exception \(n=11\) has \(D\beta_7(11)=3\) by
+direct computation). This proves (3.4).
+
+\paragraph{L2}
+
+We use one more injection.
+
+{\itshape \textbf{Lemma 3.5.} For \(k\ge6\) and all \(r\),
+\(\beta_k(r)\le\beta_k(r+1)+\beta_k(r+2)\).\par}
+
+\emph{Proof.} Given \((S,\pi)\) of weight \(r\): if \(1\notin S\),
+adjoin \(1\) (weight \(r+1\)). If \(1\in S\), take the longest initial
+run \(1,3,\dots,j\) in \(S\), so \(j+2\notin S\). If \(j+2\le k/2\),
+replace \(j\) by \(j+2\) in \(S\) (weight \(r+2\)). If \(j\) is the
+largest allowed odd integer, delete \(j\) from \(S\) and add a part
+\(j+2\) to \(\pi\); this is legal since \(k/2<j+2\le k/2+2\le k\) for
+\(k\ge6\), so \(j+2\in E\). The inverse is forced: in the image \(S'\)
+contains \(1,3,\dots,j-2\) but not \(j\), so \(j\) is the least missing
+odd integer; and \(j+2\) must lie in \(S'\) when \(j+2\le k/2\) (parts
+of \(\pi\) are odd \(>k/2\) or multiples of \(4\)) and must lie in
+\(\pi'\) when \(j\) is maximal. The two output weights differ, so there
+is no collision. \(\square\)
+
+Now fix odd \(b\), put \(k=b+1\) (even), \(q=b+2\) (odd), and
+\(D(x)=C_q(x)-C_{q-2}(x-2)\), so L2 is \(D(x)\ge1\) for \(x=N+2\ge7\).
+Write \(F_j=\frac{2t-1}{1-t}P_j\). Since \(P_q=P_k/(1-t^q)\) and
+\(P_{q-2}=P_b=(1+t^k)P_k\), a short computation gives the exact identity
+\[D(x)=\bigl[\beta_k(x-1)+2\beta_k(x-2)-\beta_k(x)\bigr]
++\bigl[2\beta_k(x-q-1)-\beta_k(x-q)\bigr]+C_q(x-2q). \tag{3.6}\] Assume
+first \(k\ge14\) (i.e.~\(b\ge13\)). By Lemma 3.4 the first bracket is
+\(\ge\beta_k(x-2)\), and, for \(r:=x-q-2\ge-1\), the second bracket is
+\(\ge\beta_k(r+1)-\beta_k(r)\). Since \(k-1\in E\), adding a part
+\(k-1\) shows \(\beta_k(r+q)-\beta_k(r+2)\) counts objects of weight
+\(r+q\) with no part \(k-1\); call this number \(B_k(r+q)\). Combining
+with Lemma 3.5 yields \[D(x)\ge B_k(r+q)+C_q(r-q+2). \tag{3.7}\] We use
+that subset sums of \(\{1,3,\dots,2l-1\}\) cover
+\([0,l^2]\setminus\{2,l^2-2\}\) for \(l\ge4\) (induction on \(l\)),
+applied to objects using each odd integer \(\le k-3\) at most once,
+those \(\le k/2\) placed in \(S\) and those \(>k/2\) in \(\pi\), never
+using \(k-1\).
+
+If \(r\ge q\), then \(s:=r-q+2\ge2\) and \(C_q(s)\ge1\) (for \(s\ge5\)
+by L1; \(C_q(2),C_q(3),C_q(4)=2,1,2\) since
+\(\beta_q(0),\dots,\beta_q(4)=1,1,0,1,1\) for \(q\ge15\)), so
+\(D(x)\ge1\). If \(0\le r\le q-1\), then \(r+q\in[k+1,2k+1]\) and the
+subset-sum statement gives \(B_k(r+q)\ge1\) for \(k\ge14\); also
+\(C_q(s)\ge0\) except at \(s=0\), where \(C_q(0)=-1\) is compensated by
+\(B_k(2k)\ge2\), witnessed by the two objects \((k-3)+(k-5)+1+7\) and
+\((k-3)+(k-5)+3+5\). If \(r<0\), return to (3.6): for \(x<q\) the last
+two terms vanish and \(D(x)\ge\beta_k(x-2)\ge1\) by exhibiting an object
+of weight \(x-2\in[5,k-2]\); for \(x=q\), \(D(x)\ge\beta_k(k-1)-1\ge1\)
+using the objects \(\pi=\{k-1\}\) and \(S=\{1,3\},\pi=\{k-5\}\); for
+\(x=q+1\), \(D(x)\ge\beta_k(k)+1\ge1\). This proves L2 for \(b\ge13\).
+
+The remaining cases \(b=1,3,5,7,9,11\) are finite certificates,
+described in the certificate subsection.
+
+\paragraph{G via binary
+factorisation}
+
+Let \(a\ge b+3\) be even, \(b\ge3\) odd, \(p=a-1\), \(n=m+a\). The
+margin in G is
+\[M=\sum_{s=n-b}^{n-1}\beta_p(s)+\beta_p(n-b)-\beta_p(n)-C_{b-1}(m),
+\tag{3.8}\] by expanding \(C_p(n)-C_p(n-b)\) via (3.2). The key
+algebraic input is the binary factorisation
+\[P_k=\prod_{\substack{j\le k\\ j\ \mathrm{odd}}}(1+t^j)
+\prod_{\substack{d>k,\ d\ \mathrm{even}\\ \mathrm{odd}(d)\le k}}(1+t^d),
+\tag{3.9}\] where \(\mathrm{odd}(d)\) is the odd part of \(d\):
+expanding \(1/(1-t^i)=\prod_{\nu\ge0}(1+t^{2^\nu i})\) for odd
+\(i\le k\) produces binary places \(2^\nu j\) (\(j\) odd, \(j\le k\)),
+and the even places \(d\le k\) cancel exactly against the factors
+\(1/(1+t^d)\) in \(P_k\), each even \(d\le k\) having a unique odd part.
+Thus \(\beta_k(s)\) counts subsets of the place set \(B_k\) in (3.9)
+with sum \(s\). Passing from \(B_{b-1}\) to \(B_{a-1}\), some old places
+disappear; G is proved by transporting each disappearing place to a
+distinct legal new place (a \emph{relocation}), leaving a set of
+\emph{free places} whose subset sums fill a window.
+
+{\itshape \textbf{Lemma 3.6 (window filling).} Let \(p=a-1\ge15\) and \(n=m+a\).
+Suppose a relocation sends every disappearing old place to a distinct
+legal new place that is not retained, with total weight increase
+\(\Delta\le a-2\), and suppose the free places (the places of \(B_p\)
+that are neither retained nor relocation targets) have subset-sum set
+\(T\) with \(0\in T\), \(T\) unbounded, and consecutive gaps at most
+\(b-2\). Then \(M\ge0\) in (3.8).\par}
+
+\emph{Proof.} By Lemma 3.4, \(\beta_p(n)\le\beta_p(n-1)+\beta_p(n-2)\),
+and
+\(C_{b-1}(m)=\sum_{s\le m-1}\beta_{b-1}(s)-\beta_{b-1}(m) \le\sum_{s=0}^{m-1}\beta_{b-1}(s)\).
+Hence the growth estimate (3.4) gives
+\[M\ge\sum_{s=n-b}^{n-3}\beta_p(s)+\beta_p(n-b)-C_{b-1}(m)
+\ge\sum_{s=n-b}^{n-3}\beta_p(s)-\sum_{s=0}^{m-1}\beta_{b-1}(s),\] so it
+suffices to inject old objects of weight at most \(m-1\) into new
+objects of weight in the window \([n-b,n-3]\); note the upper end is
+\(n-3\), not \(n-1\). Relocating an old object gives a \emph{skeleton}
+of weight \(s'\le(m-1)+\Delta\le n-3\), using only retained places and
+relocation targets. Choose \(t=\max\{u\in T:u\le n-3-s'\}\), which
+exists because \(0\in T\) and \(T\) is unbounded; the gap bound gives
+\(t>n-3-s'-(b-2)\), so \(s'+t\in[n-b,n-3]\). Fix in advance one
+free-subset representation of each \(t\in T\) and adjoin it to the
+skeleton. The image meets the free place set exactly in the chosen
+representation, so deleting it recovers the skeleton, and the inverse
+relocation recovers the old object. The construction is therefore
+injective, and the counting inequality follows. A variant is used for
+\(b=3\): if \(T\supset[3,\infty)\) and \(n-3-s'\ge3\), take \(t=n-3-s'\)
+exactly, landing at the single point \(n-3\). \(\square\)
+
+We use repeatedly the subset-sum expansion fact: if a set of places has
+subset sums containing \(0\), with total sum \(R\) and maximal gap at
+most \(g\), then adjoining a new place \(z\le R+g\) preserves the
+maximal gap bound \(g\), since the two translates of the subset-sum set
+overlap or touch with gaps at most \(g\).
+
+Three regions cover all large parameters. In each region we verify
+exactly the three inputs of Lemma 3.6: the relocation targets are legal,
+distinct and unretained; the total increase satisfies \(\Delta\le a-2\);
+and the free subset sums have gaps at most \(b-2\) (Region I uses a
+direct variant instead of the window).
+
+\emph{Region I: \(a\ge24\), \(a\le2b\).} Then \(b\in E_p\) and
+\(V=(1-t^b)P_p\) has place set \(B_p\) with the whole chain of odd part
+\(b\) removed, so its coefficients \(v_s\) are nonnegative, and
+\(C_p(n)-C_p(n-b)=\sum_{s<n}v_s-v_n\). The disappearing old places are
+exactly \(d=b+1,b+3,\dots,a-2\); relocating \(d\mapsto d+1\) lands on
+distinct legal places, none retained (the retained places have odd part
+at most \(b-1\ne b\), and the targets are odd numbers \(b+2,\dots,a-1\)
+whose odd part is themselves, hence not \(b\)), with total weight
+increase at most \(L=(a-b-1)/2\). Put \(w=a-L=(a+b+1)/2\). Old objects
+of weight at most \(m-1\) relocate to weight at most \(m-1+L=n-w-1\). It
+remains to absorb the end term: \(v_n\le\sum_{i=1}^{w}v_{n-i}\), by an
+injection whose images have weight in \([n-w,n-1]\), disjoint from the
+relocated old images. Indeed, write an object counted by \(v_n\) as
+\((S,\pi)\) as in Lemma 3.3. If \(S\ne\emptyset\), delete its least
+element \(i\le p/2<w\); the image does not contain \(1\) in its
+\(S\)-part and has weight \(n-i\). If \(S=\emptyset\), delete the least
+part \(x\) of \(\pi\) and insert the initial odd segment
+\(\{1,3,\dots,2l-1\}\), of sum \(l^2\), where \(l\ge1\) is the least
+positive integer with \(l^2\ge x-w\). We claim \(l^2\le x-2\). If
+\(x\le w\) then \(l=1\), and \(x>p/2=(a-1)/2\ge11.5\) gives \(x\ge13\),
+so \(1\le x-2\). If \(x>w\), minimality gives \((l-1)^2<x-w\), hence
+\(l^2\le x-w+2l-2\); moreover \(l\le\lfloor a/4\rfloor\) because
+\(\lfloor a/4\rfloor^2\ge2a-2-w\) and \(x\le2a-2\), so
+\(2l\le a/2\le w\) and \(l^2\le x-2\). The inserted segment has largest
+element \(2l-1<p/2\), hence is legal, and does not collide since
+\(S=\emptyset\); the image contains \(1\), distinguishing it from the
+first class. The inverse is explicit: in the second class read \(l\)
+from \(S'=\{1,3,\dots,2l-1\}\), recover \(x\) from the weight drop
+\(x-l^2\in[2,w]\), and restore the part \(x\) to \(\pi\); in the first
+class restore the deleted element \(i\), which is the weight drop.
+Therefore \[\sum_{s<n}v_s-v_n
+=\sum_{s\le n-w-1}v_s+\Bigl(\sum_{s=n-w}^{n-1}v_s-v_n\Bigr)
+\ge\sum_{s\le n-w-1}v_s\ge\sum_{s\le m-1}\beta_{b-1}(s)
+\ge C_{b-1}(m),\] which is G in this region.
+
+\emph{Region II: \(b\ge7\), \(a\ge2b+2\).} First let \(a=2b+2\) or
+\(a=2b+4\) (Region II-A). Relocate \(b-2\mapsto b\) and \(d\mapsto d+3\)
+for even \(d=b+1,\dots,2b-2\), and additionally \(2b+2\mapsto2b+3\) when
+\(a=2b+4\); note \(2b+2\) is indeed a disappearing old place in that
+case, since its odd part is \(\mathrm{odd}(b+1)\le(b+1)/2\le b-1\) and
+\(2b+2>b-1\). The free places are \(b-2\) together with the doubling
+chain of \(b+2\), whose subset sums are
+\(\{j(b+2),\,j(b+2)+b-2:j\ge0\}\), with consecutive gaps \(b-2\) and
+\(4\), hence maximal gap \(\max(b-2,4)=b-2\) as \(b\ge7\). The total
+increase satisfies \(\Delta\le2+\frac{3(b-1)}2\), and \(\Delta\le a-2\)
+in both cases. Lemma 3.6 applies.
+
+Now let \(a\ge2b+6\) (Region II-B). Relocate \(b-2\mapsto b\), each
+disappearing even place \(d\mapsto d+1\), except for the three
+exceptional moves \[2b-6\mapsto2b-3,\qquad 2b-4\mapsto2b-1,\qquad
+2b-2\mapsto2b+1.\] The targets \(2b-3,2b-1\) have as their ordinary
+predecessors exactly the exceptional sources themselves, so there is no
+ordinary collision; the ordinary predecessor of \(2b+1\) would be
+\(2b\), whose odd part is \(b>b-1\), so \(2b\) is not an old place and
+\(2b+1\) is available. The free place \(2b-5\) is released because its
+predecessor \(2b-6\) was moved exceptionally, and the free places
+\(2b+5+4t\) are unoccupied because their potential predecessors
+\(2b+4+4t\) have odd part \(b+2+2t>b-1\) and are not old places. The
+free places are thus \(b-2\), \(2b-5\), \(2b+5\), \(2b+9\), \(\dots\),
+up to the last such free odd place \(h\le p\) with \(h\ge a-3>p/2\),
+followed by the doubling chain \(h,2h,4h,\dots\). With \(g=b-2\), the
+first two expansion checks are \(2b-5\le(b-2)+(b-2)=2b-4\) and
+\(2b+5\le(b-2)+(2b-5)+(b-2)=4b-9\), the latter using \(b\ge7\);
+thereafter consecutive free odd places differ by \(4\) while the total
+\(R\) only grows, so \(z\le R+g\) persists, and adjoining \(h\) with
+\(h\le R+g\) gives \(2h\le(R+h)+g\), so the whole doubling chain is
+legal by induction. The increase is explicit: \(b-2\mapsto b\) adds
+\(2\), each ordinary disappearing even place adds \(1\), the three
+exceptions add \(3\) each, i.e.~\(6\) more than ordinary, and there are
+at most \((a-b-1)/2\) disappearing even places; hence
+\[\Delta\le2+6+\frac{a-b-1}2\le a-2\qquad(a\ge2b+6,\ b\ge7).\] Lemma 3.6
+applies.
+
+\emph{Region III: \(b=3,5\), \(a\ge64\).} No unquantified asymptotic
+estimate is used; the threshold \(64\) is proved by the explicit
+inequalities below, and the finite certificates cover \(a\le62\) with no
+gap.
+
+For \(b=3\) the old place set is \(\{1\}\cup\{4,8,16,32,\dots\}\).
+Relocate \(1,4,8,16\mapsto11,13,15,17\), of fixed increase
+\(10+9+7+1=27\); the remaining disappearing places are powers of two at
+least \(32\), all multiples of \(8\) and at most \(a/8\) in number, each
+moved \(d\mapsto d+1\). Hence \(\Delta\le27+a/8\). The free odd places
+\(1,3,5,7,9\) have subset sums containing the full interval \([3,22]\)
+(total \(25\); apart from \(0\) only \(2\) and \(23\) are missing). The
+next free odd place is \(19\), since \(11,13,15,17\) are targets;
+interval expansion applies: from \([3,R]\) and a new place \(z\le R-2\)
+one gets \([3,R]\cup[z+3,z+R]=[3,R+z]\), and \(19\le22-2\), while later
+free odd places are spaced at most \(4\) apart and \(R\) grows, so the
+condition persists. Taking the last free odd place \(h\in\{p,p-2\}\),
+the free odd places have total sum \(R\ge\bigl(\frac{p+1}2\bigr)^2-56\),
+the sum of the odd integers up to \(p\) minus the targets
+\(11+13+15+17=56\). For \(p\ge63\), \(2h\le2p\le R-2\) because
+\(\bigl(\frac{p+1}2\bigr)^2-56-2p=\frac{p^2-6p-223}4>0\), so the
+doubling chain continues the interval and \(T\supset[3,\infty)\). The
+margin is \(n-3-s'\ge a-2-\Delta\ge\frac{7a}8-29\ge27\) for \(a\ge64\),
+so the \(b=3\) variant of Lemma 3.6 fills exactly to \(n-3\).
+
+For \(b=5\) the old place set is \(\{1,3,6,8,12,16,24,32,48,\dots\}\).
+Relocate the first six places to \(11,13,15,17,19,21\), of fixed
+increase \(10+10+9+9+7+5=50\); the remaining disappearing places are at
+least \(24\) and are multiples of \(8\), so \(\Delta\le50+a/8\le a-2\)
+for \(a\ge64\), since \(52\le7a/8\). The free odd places \(1,3,5,7,9\)
+have subset sums of maximal gap at most \(2\le3=b-2\) and total \(25\);
+the next free odd place \(23\le25+3\) preserves the gap bound by the
+expansion fact, and later free odd places step by \(2\). With
+\(h\in\{p,p-2\}\) and \(R\ge\bigl(\frac{p+1}2\bigr)^2-96\) (the targets
+sum to \(11+13+15+17+19+21=96\)), \(2h\le R+3\) holds explicitly for
+\(p\ge63\), and the doubling chain attaches. In both cases the targets
+are distinct and unretained (they are odd, at least \(11\), hence larger
+than \(b-1\); the remaining moves \(d\mapsto d+1\) land on larger odd
+places and do not meet the initial targets), the free places are
+disjoint from the skeleton places, and the doubling chain has odd part
+\(h>b-1\), so it does not collide with retained places. Lemma 3.6 gives
+\(M\ge0\).
+
+It remains sufficient to verify the following finite list, which may
+overlap the analytic regions: \(b=7\) and above with \(a<24\), and
+\(b=3,5\) with \(a<64\); altogether \(85\) pairs \((a,b)\) with \(a\)
+even, \(6\le a\le62\), \(b\) odd, \(3\le b\le a-3\), and \(b\le5\) when
+\(a\ge24\), counted by \(\sum_{j=1}^{9}j+20\cdot2=45+40=85\). These are
+the finite certificates of the next subsection.
+
+\paragraph{Finite certificates}
+
+Both remaining finite lists --- L2 for \(b=1,3,5,7,9,11\) and G for the
+\(85\) pairs above, \(91\) cases in all --- are verified by one exact
+method. Write \(F_j(t)=\frac{2t-1}{1-t}P_j(t)\). The two generating
+functions actually verified are
+\[f_{\mathrm{L2},b}(t)=F_{b+2}(t)-t^2F_b(t)-\frac1{1-t},
+\qquad b\in\{1,3,5,7,9,11\},\] whose coefficient of \(t^n\) is
+\(C_{b+2}(n)-C_b(n-2)-1\), required to be nonnegative for
+\(n\ge n_*=7\), and
+\[f_{\mathrm{G},a,b}(t)=(1-t^b)F_{a-1}(t)-t^aF_{b-1}(t),\] whose
+coefficient of \(t^n\) is \([C_{a-1}(n)-C_{a-1}(n-b)]-C_{b-1}(n-a)\),
+which at \(n=m+a\) is the margin in G; it is required to be nonnegative
+for \(n\ge n_*=a\), stronger than the \(n\ge a+b\) (that is, \(m\ge b\))
+needed in the assembly.
+
+Each certificate consists of a list of step sizes \(d_1,\dots,d_r\) (a
+list, repetitions allowed), a truncation point \(M\), the tail-window
+minima at each layer, and a degree bound \(B\), all recorded in the
+supplementary data file. The step lists are generated by an explicit
+procedure recorded with the data; verification only checks the given
+lists and involves no search. The truncation point is chosen by the rule
+\(B=\sum_id_i+(p+2)^2+10\), \(M=\max(2000,B+100)\), where \(p=b+2\) for
+L2 and \(p=a-1\) for G, with doubling and retry if a tail window fails;
+in the event all \(91\) cases pass at the first attempt, and the
+recorded \(M\) satisfies \(M>B\) and \(M\le13688\).
+
+Two facts make the finite check imply the infinite range. First,
+\(H(t)=f(t)\prod_i(1-t^{d_i})\) is a polynomial. This holds if and only
+if every cyclotomic pole is cancelled, and it is checked with the
+valuation bound
+\(v_{\Phi_d}(f+g)\ge\min\{v_{\Phi_d}(f),v_{\Phi_d}(g)\}\) --- valuations
+of a sum are never added. It suffices to verify, for each \(d\), that
+\(\#\{i:d\mid d_i\}\ge\max(0,-\min\text{ of the term valuations})\),
+where \[v_{\Phi_d}(F_j)=\#\{\text{odd }s\le j/2:d=2d',\ d'\mid s,\
+s/d'\text{ odd}\}-[d=1]-\#\{e\in E(j):d\mid e\},\] the L2 terms have
+valuations \(v_{\Phi_d}(F_{b+2})\), \(v_{\Phi_d}(F_b)\) and \(-[d=1]\),
+and the G terms have valuations \(v_{\Phi_d}(F_{a-1})+[d\mid b]\) and
+\(v_{\Phi_d}(F_{b-1})\). Only finitely many \(d\) can have negative
+valuation: \(d=1\) or \(d\mid e\) for some \(e\in E(p)\cup E(h)\), where
+\(h=b\) for L2 and \(h=b-1\) for G. In all \(91\) cases the recorded
+list of valuation failures is empty. Second,
+\(\deg H\le\sum_id_i+(p+2)^2<M\): with the common denominator
+\((1-t)\prod_{E(p)}(1-t^e)\prod_{E(h)}(1-t^e)\) and the crude bound
+\(\deg A_j\le\bigl(\frac{j+2}4\bigr)^2\), the numerator degree minus the
+denominator degree is at most \((p+2)^2\) in both families.
+
+Write \(f_0=f\) and \(f_i=f_0\prod_{j\le i}(1-t^{d_j})\), so \(f_r=H\)
+and \(f_r(n)=0\) for \(n>M\). The checks performed are \(f_0(n)\ge0\)
+for \(n_*\le n\le M\) and, at each layer \(i=1,\dots,r\),
+\(\min_{M-d_i<n\le M}f_{i-1}(n)\ge0\). Since
+\(f_{i-1}(n)=f_i(n)+f_{i-1}(n-d_i)\), reverse induction on \(i\) and
+forward induction on \(n>M\) at each layer give \(f(n)\ge0\) for all
+\(n\ge n_*\). All computations are exact integer arithmetic. In all
+\(91\) cases the certificate passes, with \(M\le13688\) and every
+tail-window minimum at least \(2\); the auxiliary relocation check for
+Region II-A includes the move \(2b+2\mapsto2b+3\) and reports no errors.
+The verifying program, its recorded output and reproducibility notes are
+described in Section 10.
+
+This completes the proofs of L1, L2, L3, G and (3.4).
+
+\section{Assembly of the hook
+bound}
+
+{\itshape \textbf{Proposition 3.7.} Let \(a\ge4\) be even, \(m\ge0\),
+\(\tau\vdash m\) with \(\tau_1\le a\). Then
+\(S_m(\tau)\le C_{a-1}(m+a)-2\).\par}
+
+We prove Proposition 3.7 and Theorem 1.2 together by strong induction on
+the total size \(N\): at total size \(N\) we first prove Proposition 3.7
+for all \(m+a=N\), then Theorem 1.2 at \(n=N\). The proposition at size
+\(N\) calls the theorem only at sizes \(m-b<N\) and itself only at sizes
+\(N-b<N\), so there is no same-size cycle. For \(N=n\le6\) Theorem 1.2
+is direct: \(S_5\) takes values \(4,2,2,3,4,4,3\) and \(S_6\) takes
+values \(5,2,3,4,6,6,5,4,3,3,4\) in increasing order. In Proposition
+3.7, \(m=0\) holds since \(S_0=-1\) and \(C_{a-1}(a)\ge1\)
+(\(C_3(4)=1\); for \(a\ge6\) use L1). Let \(m\ge1\), \(\tau=(b,\tau')\),
+\(b\le a\).
+
+If \(b=1\), \(S_m(\tau)=m-1\) and we need \(C_{a-1}(m+a)\ge m+1\): for
+\(m\ge3\), L2 applied \((a-2)/2\) times gives
+\(C_{a-1}(m+a)\ge C_1(m+2)+(a-2)/2=(m+1)+(a-2)/2\); for \(m\le2\) use
+\(C_{a-1}(m+a)\ge3\) from Section 3.3. If \(b=2\) and \(m\ge3\), Lemma
+3.2's computation gives \(S_m(\tau)\le m-1\) and the same argument
+applies; if \(m=2\), \(S_2(\tau)=2\) and \(C_{a-1}(a+2)\ge4\) since
+\(C_3(6)=5\) and L2 propagates upward.
+
+If \(b\ge4\) is even, Lemma 3.1 gives
+\(S_m(\tau)=C_{b-1}(m)-S_{m-b}(\tau')\le C_{b-1}(m)+1\), since
+\(S_{m-b}(\tau')\ge-1\) (equality only at \(m=b\); values at sizes
+\(1,\dots,4\) are \(\ge0\), and sizes \(\ge5\) are \(\ge2\) by
+induction). It suffices that \(C_{a-1}(m+a)-C_{b-1}(m)\ge3\).
+
+The case \(a=b\) is separate, since (3.4) requires \(a>b\). Here
+\(m\ge b=a\) and we need
+\(C_{a-1}(m+a)-C_{a-1}(m) =\sum_{i=0}^{a/2-1}D\beta_{a-1}(m+a-2i)\ge3\),
+a sum of \(a/2\) two-step increments at arguments \(m+2,m+4,\dots,m+a\).
+If \(a\ge10\), Lemma 3.4 gives
+\(D\beta_{a-1}(s)\ge\beta_{a-1}(s-2)\ge1\) for \(s\ge5\), so the sum is
+at least \(a/2\ge5\). If \(a=6\), (3.5) with \(E=\{3,5,8\}\) gives
+\(D\beta_5(s)\ge1\) for \(s\ge6\), and the three terms give at least
+\(3\). If \(a=8\), \(D\beta_7(s)\ge1\) for \(s\ge10\) (with
+\(D\beta_7(11)=3\)), and the four terms give at least \(4\). If \(a=4\)
+and \(m=4\), \(C_3(8)-C_3(4)=7-1=6\); if \(a=4\) and \(m\ge5\), the
+coefficient table and twelve-step recurrence of Section 3.3 give
+\(D\beta_3(s)\ge1\) for \(s\ge7\) and \(D\beta_3(s)\ge2\) for \(s\ge8\),
+so \(D\beta_3(m+2)+D\beta_3(m+4)\ge1+2=3\).
+
+Henceforth let \(a>b\). Split the required difference as
+\([C_{a-1}(m+a)-C_{a-1}(m+a-b)]+[C_{a-1}(m+a-b)-C_{b-1}(m)]\). The
+second bracket is \(\ge(a-b)/2\) by \((a-b)/2\) applications of L2 (each
+at argument \(\ge m\ge5\); the remaining boundary case \(m=b=4<a\)
+follows from L2 applied successively from \(C_3(8)\):
+\(C_{a-1}(a+4)\ge C_3(8)+(a-4)/2\ge7\), so \(C_{a-1}(a+4)-C_3(4)\ge6\)).
+The first bracket is a sum of two-step increments, hence \(\ge0\) by L3,
+and \(\ge2\) resp. \(\ge1\) when \(a-b=2\) resp. \(4\) by (3.4). If
+\(a-b\ge6\) the second bracket alone gives \(\ge3\). In all cases the
+total is \(\ge3\).
+
+If \(b\ge3\) is odd, Lemma 3.1 gives
+\(S_m(\tau)=C_{b-1}(m)+S_{m-b}(\tau')\), and Proposition 3.7 at total
+size \(N-b<N\) gives \(S_{m-b}(\tau')\le C_{a-1}(m+a-b)-2\); G then
+yields \(S_m(\tau)\le C_{a-1}(m+a)-2\). This proves Proposition 3.7.
+
+For Theorem 1.2 at size \(n\ge7\), write \(\mu=(a,\tau)\). If \(a=1\),
+\(S_n=n-1\ge6\); if \(a=2\), Lemma 3.2 applies. If \(a\ge3\) is odd,
+\(S_n(\mu)=C_{a-1}(n)+S_{n-a}(\tau)\): when \(n-a\ge5\) both terms are
+\(\ge2\) by L1 and induction; when \(n-a\le4\), \(S_{n-a}(\tau)\ge-1\)
+and \(C_{a-1}(n)\ge3\) since \(a-1\) is even and \(n\ge7\) (Section
+3.3). If \(a\ge4\) is even, \(S_n(\mu)=C_{a-1}(n)-S_{n-a}(\tau)\) and
+Proposition 3.7 with \(m=n-a\) gives \(S_{n-a}(\tau)\le C_{a-1}(n)-2\).
+Hence \(S_n(\mu)\ge2\) in all cases. \(\square\)
+
+\section{Interior positivity: product model and normalised
+estimates}
+
+We now fix \(\lambda\vdash n\) and write \(r=r(\lambda)\). Let
+\(a_i=\lambda_i-i\), \(b_i=\lambda'_i-i\) (\(i\le d\), the diagonal
+length) be the Frobenius coordinates, \(\alpha_i=a_i/n\),
+\(\beta_i=b_i/n\), and for \(j\ge2\)
+\[x_j=\sum_i\alpha_i^{\,j}+(-1)^{j-1}\sum_i\beta_i^{\,j}.\] Thus
+\(x_{2k+1}\ge0\) and \(|x_{2k}|\le x_{2k-1}\) for \(k\ge2\), since
+\(\alpha_i,\beta_i<1\). Also \(\sum_i(a_i+b_i)=n-d\le n\) and
+\(\max a_i,\max b_i\le(1-r)n-1\), whence
+\[|x_j|\le(1-r)^{j-1}\qquad(j\ge2), \tag{4.1}\] with no extra factor of
+\(2\), and \(\min(1,1+x_2)\ge r\), since
+\(x_2\ge-\sum\beta_i^2\ge-(1-r)\sum\beta_i\ge-(1-r)\).
+
+For a partition \(\rho\) with no part equal to \(1\), write
+\(X_\lambda(\rho)=\chi^\lambda(\rho\cup1^{\,n-|\rho|})/f^\lambda\) (with
+\(X_\lambda(\rho)=0\) if \(|\rho|>n\)) for the normalised character, and
+\(w_\lambda(\rho)=\prod_c x_{\ell_c}\) for the product weight, the
+product over the parts \(\ell_c\ge2\) of \(\rho\). Partitions
+\(\nu\vdash n\) correspond bijectively to such \(\rho\) via
+\(\nu=\rho\cup1^{\,n-|\rho|}\), and the correspondence preserves the
+padded lexicographic order: the part list of \(\nu\) is that of \(\rho\)
+followed by \(1\)'s, and if \(\rho\) is a proper prefix of \(\rho'\)
+then \(\nu\) has \(1\) (or padding \(0\)) where \(\nu'\) has a part
+\(\ge2\). Hence, exactly, \[\frac{S_\lambda(\mu)}{f^\lambda}
+=\sum_{\rho\le\rho_\mu}X_\lambda(\rho),\] and it suffices to bound the
+product-model initial segment \(\sum_{\rho\le\rho_\mu}w_\lambda(\rho)\)
+from below and the total error
+\(\sum_\rho|X_\lambda(\rho)-w_\lambda(\rho)|\) from above.
+
+For the product model, fix a cutoff with largest part \(j\) occurring
+with multiplicity \(m\ge1\) and remainder cutoff \(F_{j-1}\); writing
+\(P_j=\prod_{i=2}^j(1-x_i)^{-1}\), the initial segment sum is
+\[F_j=P_{j-1}\sum_{a=0}^{m-1}x_j^a+x_j^mF_{j-1}
+=P_j(1-x_j^m)+x_j^mF_{j-1}, \tag{4.2}\] with \(F_1=P_1=1\); the case
+\(m=0\) is \(F_j=F_{j-1}\). Every initial segment sum has this form for
+some choices of multiplicities.
+
+{\itshape \textbf{Lemma 4.1 (product lower bound).} Let \(|x_j|<1\),
+\(x_{2k+1}\ge0\) and \(|x_{2k}|\le x_{2k-1}\) for \(k\ge2\). Then every
+\(F_j\) defined by (4.2) satisfies \(F_j\ge L_0:=\min(1,1+x_2)\).\par}
+
+Note that no upper bound of the form \(F_j\le P_j\) holds in general:
+with \(x_2=-0.5274\), \(x_3=0.1031\) and cutoff \((3)\),
+\(F_3=P_2+x_3=0.7579>P_3=0.7299\). The proof therefore carries upper
+invariants alongside the lower bound.
+
+\emph{Proof.} First \(P_j\ge L_0\) for all \(j\):
+\(P_2=1/(1-x_2)\ge L_0\), each pair
+\([(1-x_{2k-1})(1-x_{2k})]^{-1}\ge1\) since \(x_{2k}\ge-x_{2k-1}\), and
+odd factors \((1-x_{2k+1})^{-1}\ge1\). We prove five invariants by
+induction on \(j\), for all cutoff choices: \[\begin{aligned}
+\text{(A)}\ &F_j\ge L_0; &
+\text{(U)}\ &F_j\le2P_j;\\
+\text{(B)}\ &x_jF_j\le P_j-L_0\ (j=2k-1\ge3);&
+\text{(C)}\ &(1+x_j)F_j\le2P_j\ (j=2k-1\ge3);\\
+\text{(Phi)}\ &(F_j-P_j)_+^2\le P_j(P_j-L_0).&
+\end{aligned}\] For \(j=2\) these are checked directly: if \(x_2\ge0\),
+or \(x_2=-y<0\) with \(m\) even, \(F_2\) is a convex combination of
+\(P_2\) and \(1\); if \(x_2=-y\) and \(m\) is odd,
+\(F_2=P_2(1+y^m)-y^m\ge1-y=L_0\) since \(y^2\ge y^{m+1}\); (Phi) is
+sharp here, as \(P_2+\sqrt{P_2(P_2-L_0)}=1\) is the maximum of \(F_2\);
+\(m=0\) gives \(F_2=1\). Now let \(j\ge3\), \(P=P_j\), \(P'=P_{j-1}\),
+\(f=F_{j-1}\), and assume all invariants below \(j\).
+
+\begin{enumerate}
+\def\labelenumi{(\Alph{enumi})}
+\item
+  If \(x_j\ge0\), or \(x_j<0\) with \(m\) even, \(F_j\) is a convex
+  combination of \(P\) and \(f\), both \(\ge L_0\). If \(x_j=-y<0\) (so
+  \(j\) is even) and \(m\) is odd, we need \(f\le P+(P-L_0)/y^m\). By
+  (B\(_{j-1}\)) and \(y\le x_{j-1}\), \(f\le(P'-L_0)/y\), and
+  \((P'-L_0)/y\le P+(P-L_0)/y^m\) is equivalent, using \(P'=P(1+y)\), to
+  \((1-y^{m-1})(P-L_0)\ge0\).
+\item
+  Here \(j\) is odd, \(t=x_j\ge0\), and \(f\le2P'=2P(1-t)\) by
+  (U\(_{j-1}\)). For \(m=0\), \((1+t)f\le2P(1-t^2)\le2P\). For
+  \(m\ge1\), \((1+t)F_j/P\le1+t+t^m(1-t-2t^2)\le2\): if \(1-t-2t^2\le0\)
+  this is \(\le1+t\); otherwise \(t<1/2\) and
+  \(t^m(1-t-2t^2)\le t(1-2t)(1+t)\le t\le1-t\).
+\item
+  If \(x_j\ge0\), \(F_j\le P[1+x_j^m(1-2x_j)]\le2P\). If \(x_j=-y<0\)
+  and \(m\) is odd, \(F_j\le P(1+y^m)-y^mL_0\le2P\). If \(m\ge2\) is
+  even, \(y^mf=y^{m-1}(yf)\le y^{m-1}(P'-L_0)\) by (B\(_{j-1}\)), giving
+  \(F_j\le P(1+y^{m-1})-y^{m-1}L_0\le2P\). If \(m=0\), \(F_j=f\) and
+  (C\(_{j-1}\)) with \(y\le x_{j-1}\) gives \((1+y)f\le2P'=2P(1+y)\).
+\end{enumerate}
+
+(Phi) Write \(D=F_j-P=x_j^m(f-P)\). If \(x_j\ge0\),
+\(D\le x_j^m(f-P')_+\le\sqrt{P'(P'-L_0)}\le\sqrt{P(P-L_0)}\) by
+(Phi\(_{j-1}\)). If \(x_j=-y<0\) and \(m\) is odd,
+\(D=y^m(P-f)\le y^m(P-L_0)\le\sqrt{P(P-L_0)}\). If \(m\ge2\) is even,
+(C\(_{j-1}\)) and (B\(_{j-1}\)) give \(f\le\min(2P,(P'-L_0)/y)\);
+scaling \(L_0=1\), \(a=P\), one checks
+\(y^2(\min(2a,(a(1+y)-1)/y)-a)\le\sqrt{a(a-1)}\) in both branches (the
+first using \(ay\le a-1\) and \(a(1-y^4)\ge1\), the second being
+\(y(a-1)\le\sqrt{a(a-1)}\)). If \(m=0\), then \(F_j=f\) with \(j-1\)
+odd; writing \(u=x_{j-1}\ge y\) and \(q=P_{j-2}=P'(1-u)\), the recursion
+and (Phi\(_{j-2}\)) give \(f\le\max(P',q+\sqrt{q(q-L_0)})\). The
+dichotomy \(P'(1-2u)\ge L_0-uL_0\) is equivalent to
+\(P'\le q+\sqrt{q(q-L_0)}\) (subtract \(q\) and square); in that case
+\(q=P'(1-u)\le P\) since \((1-u)(1+y)\le1\), and in the other case
+\(f\le P'\) with \(P'-P=Py\le\sqrt{P(P-L_0)}\) equivalent to
+\(P'(1-y)\ge L_0\), which follows from \(y\le u\) and
+\(P'(1-u)\ge L_0\).
+
+\begin{enumerate}
+\def\labelenumi{(\Alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Here \(j\) is odd, \(t=x_j\ge0\); \(t=0\) is trivial. Since
+  \(F_j=P(1-t^m)+t^mf\), (B) is equivalent to
+  \(t^{m+1}(f-P)\le P'-L_0\). Let \(z=x_{j-1}\), \(g=F_{j-2}\), and
+  \(m_2\) the multiplicity at level \(j-1\). If \(m_2\ge1\) we show the
+  excess \(E:=f-P'\) satisfies \(E\le P'-L_0\), which suffices as
+  \(P\ge P'\). For \(j=3\) (\(g=1\)) this is direct. For \(j\ge5\), with
+  \(u=x_{j-2}\ge|z|\) and (B\(_{j-2}\)) in the form
+  \(ug\le P_{j-2}-L_0\): if \(z\ge0\),
+  \(E\le z^{m_2-1}[(1-2z)P'-L_0]\le P'-L_0\) (the bracket being negative
+  or \(z^{m_2-1}\le1\)); if \(z=-y_2<0\) and \(m_2\) is even,
+  \(E\le y_2^{m_2-1}(P'-L_0)\); if \(m_2\) is odd,
+  \(E\le y_2^{m_2}(P'-L_0)\). If \(m_2=0\) then \(f=g\), and it suffices
+  to prove the transfer inequality \(tg\le P-L_0\) where
+  \(P=P_{j-2}/((1-z)(1-t))\), since then
+  \(t^{m+1}(g-P)=t^m(tg-tP)\le t^m(P'-L_0)\). For \(j=3\), \(g=1\) and
+  the inequality reduces, when \(x_2=-y\), to \((1-y+t)(1+y)(1-t)\le1\),
+  i.e.~with \(d=t-y\), \((1+d)(1-d-yt)=1-d^2-yt(1+d)\le1\). For
+  \(j\ge5\), scale \(L_0=1\) and write \(a=P_{j-2}\), \(u=x_{j-2}\),
+  \(q=a(1-u)\ge1\); then \(g\le\max(a,q+\sqrt{q(q-1)})\), and
+  \(a(1-2u)\ge1-u\) is equivalent to \(a\le q+\sqrt{q(q-1)}\). In the
+  first case \(g\le G:=q+\sqrt{q(q-1)}\), the worst \(z\) is \(-u\), and
+  since \(a/(1+u)\ge q\) it suffices that \(h(t):=q/(1-t)-1-tG\ge0\);
+  \(h\) is convex with minimum \(2\sqrt{qG}-G-1\ge0\), equivalent to
+  \(4qG\ge(G+1)^2\), whose difference is
+  \((q-1)(2q+2\sqrt{q(q-1)}+1)\ge0\). In the second case \(g\le a\), and
+  using \(a\ge1/(1-u)\) it suffices that \((1-u+t)(1+u)(1-t)\le1\), the
+  same identity as for \(j=3\).
+\end{enumerate}
+
+This closes the induction; (A) is the lemma. \(\square\)
+
+Consequently every product-model initial segment sum is at least
+\(\min(1,1+x_2)\ge r\).
+
+\section{Normalised character
+estimates}
+
+{\itshape \textbf{Lemma 4.2 (uniform approximation).} For all \(\lambda\) and all
+\(\rho\) with parts \(\ell_c\ge2\) and \(s=|\rho|\),
+\[|X_\lambda(\rho)-w_\lambda(\rho)|\le\frac{100s^2}{n}.\]\par}
+
+\emph{Proof.} If \(s>\sqrt n\) then \(|X_\lambda(\rho)|\le1\) and, by
+(4.1) and \(\sum_i(\alpha_i+\beta_i)\le1\), \(|x_j|\le1\) so
+\(|w_\lambda(\rho)|\le1\); hence the difference is \(\le2<2s^2/n\).
+Assume \(s\le\sqrt n\). Let \(J_i=\sum_{j<i}(j\,i)\) be the
+Jucys--Murphy elements, whose eigenvalues on \(\lambda\) are the
+contents of the boxes of \(\lambda\) in some order {[}5{]}. The element
+\(B=\prod_c\bigl(\sum_iJ_i^{\ell_c-1}\bigr)\) acts on \(\lambda\) as the
+scalar \(\prod_cp_{\ell_c-1}(\mathrm{contents})\), where \(p_{l-1}\) is
+the power sum. Expanding \(B=\sum_\sigma\mathrm{coeff}(\sigma)\sigma\)
+with nonnegative integer coefficients and taking normalised traces,
+\[\prod_cp_{\ell_c-1}(\mathrm{contents})
+=\sum_\sigma\mathrm{coeff}(\sigma)X_\lambda(\mathrm{type}\,\sigma),
+\tag{4.3}\] where \(X_\lambda\) of a cycle type with \(1\)'s adjoined is
+as in Section 4.
+
+\emph{Coefficient claim.} If \(\sigma\) has cycle type \(\rho\) (with
+\(m_j\) cycles of length \(j\)), then
+\(\mathrm{coeff}(\sigma)=\prod_jm_j!\). Indeed, each expansion term is a
+product of \(s-\ell\) transpositions (\(\ell\) the number of cycles of
+\(\rho\)), grouped by factor, the \(\ell_c-1\) transpositions in group
+\(c\) sharing the Jucys--Murphy index \(i_c\). Since \(\sigma\) has
+\(n-s+\ell=n-(s-\ell)\) cycles, each transposition must decrease the
+cycle count by exactly one, so the transposition graph is a forest whose
+components correspond to the cycles of \(\sigma\). Each group's star is
+connected, hence lies in one component of size \(\ge\ell_c\); summing
+forces each group to correspond to exactly one component of size
+\(\ell_c\). Equal-length cycles can be matched to factors in
+\(\prod_jm_j!\) ways; within a group \(i_c\) is the maximum of the
+component and the order of the other factors is forced by the target
+cycle, since
+\((j_1i_c)\cdots(j_{\ell_c-1}i_c)=(i_c\,j_{\ell_c-1}\cdots j_1)\). This
+proves the claim. (For example at \(\rho=(2,2)\) the coefficient is
+\(2\), not \(4\).)
+
+Hence the main term mass is
+\(A=(\prod_jm_j!)|\mathrm{class}\,\rho|=n^{\underline s}/\prod_c\ell_c\),
+while the total mass is
+\(M=\sum_\sigma\mathrm{coeff}(\sigma) =\prod_c\sum_{i=0}^{n-1}i^{\ell_c-1}\le n^s/\prod_c\ell_c\)
+by counting index choices. Grouping (4.3) by conjugacy class and using
+\(|X_\lambda(\tau)|\le1\) for \(\tau\ne\rho\), the remainder satisfies
+\(|R|\le M-A\), and \((M-A)/A\le n^s/n^{\underline s}-1\le s^2/n\) since
+\(n^{\underline s}/n^s=\prod_{k<s}(1-k/n)\ge1-s^2/(2n)\ge1/2\). Thus
+\(\bigl|X_\lambda(\rho)-\prod_cp_{\ell_c-1}/A\bigr|\le s^2/n\).
+
+It remains to compare \(\prod_cp_{\ell_c-1}/A\) with
+\(w_\lambda(\rho)=\prod_cx_{\ell_c}\). The contents of \(\lambda\) in
+Frobenius coordinates are the integers in \([-b_i,a_i]\), \(i\le d\),
+the diagonal boxes having content \(0\) and hence contributing \(0\) to
+\(p_{l-1}\) for every \(l\ge2\), including \(l=2\) where the exponent is
+\(1\); the identity \(p_{l-1}=\sum_i\sum_{c=-b_i}^{a_i}c^{\,l-1}\) holds
+exactly for all \(l\ge2\) (the \(i\)-th diagonal hook contributes the
+contents \(-b_i,\dots,a_i\), each once), and Euler--Maclaurin gives
+\(\bigl|\sum_{c=-b}^{a}c^{\,l-1}-\int_{-b}^{a}x^{l-1}dx\bigr| \le a^{l-1}+b^{l-1}\).
+Since \(\sum_ia_i^{l-1},\sum_ib_i^{l-1}\le n^{l-1}\) and
+\(\sum_i(a_i^l-(-b_i)^l)/l=n^lx_l/l\), we get
+\(|p_{l-1}-n^lx_l/l|\le2n^{l-1}\). With \(A_l=n^{\underline l}/l\) and
+\(l\le\sqrt n\) this yields \(|p_{l-1}/A_l-x_l|\le3l^2/n\) and
+\(|p_{l-1}/A_l|\le1+3l^2/n\). Therefore, using
+\(\sum_c\ell_c^2\le s^2\le n\),
+\[\Bigl|\prod_c\frac{p_{\ell_c-1}}{A_{\ell_c}}-w_\lambda(\rho)\Bigr|
+\le\frac{3e^3s^2}{n},\] and \(\prod_cp_{\ell_c-1}/A\) differs from
+\(\prod_c(p_{\ell_c-1}/A_{\ell_c})\) by the factor
+\(\prod_cn^{\underline{\ell_c}}/n^{\underline s}\in[1,1+s^2/n]\),
+contributing at most \(e^3s^2/n\). In total
+\(|X_\lambda(\rho)-w_\lambda(\rho)|\le(1+4e^3)s^2/n<82s^2/n\), and
+\(C=100\) is admissible. \(\square\)
+
+{\itshape \textbf{Lemma 4.3 (Roichman bound, all \(r\)).} There are absolute
+constants \(0<a_0<1\) and \(b_0>0\) such that for all \(\lambda\) and
+all \(\rho\), with \(s=|\rho|\) the support size,
+\[|X_\lambda(\rho)|\le[\max(1-r,a_0)]^{b_0s}
+\le e^{-b_0(1-a_0)rs},\] and consequently, with
+\(c=\min\{b_0(1-a_0),1/2\}>0\),
+\[|X_\lambda(\rho)-w_\lambda(\rho)|\le2e^{-crs}
+\qquad\text{for every }r\in[0,1].\]\par}
+
+\emph{Proof.} Roichman's bound {[}3{]} gives
+\(|X_\lambda(\rho)|\le[\max(\lambda_1/n,\lambda'_1/n,a_0)]^{b_0s}\), the
+exponent being the support size \(s=n-\mathrm{fix}(g)\) of a
+representative \(g\) of cycle type \(\rho\cup1^{n-s}\). Since
+\(\max(\lambda_1/n,\lambda'_1/n)=1-r\) and
+\(\max(1-r,a_0)=1-\min(r,1-a_0)\) with \(\min(r,1-a_0)\ge(1-a_0)r\) for
+\(0\le r\le1\), the first estimate follows for every \(r\), with no
+restriction to a subrange. By (4.1),
+\(|w_\lambda(\rho)|\le(1-r)^{s-\ell(\rho)}\le e^{-rs/2}\), since every
+part of \(\rho\) is at least \(2\) and hence \(s-\ell(\rho)\ge s/2\).
+Taking the smaller exponent gives the second estimate. \(\square\)
+
+\section{Proof of Theorem 1.3}
+
+By the product-model discussion and Lemma 4.1, the product-model initial
+segment sum is at least \(\min(1,1+x_2)\ge r\) for every \(\mu\); note
+this is a lower bound, not an equality. The error is bounded by summing
+over all \(\rho\). Taking the geometric mean of Lemma 4.2 and Lemma 4.3,
+with \(s=|\rho|\), \[|X_\lambda(\rho)-w_\lambda(\rho)|
+\le C'sn^{-1/2}e^{-crs/2},\qquad C'=\sqrt{200},\] for every
+\(r\in[0,1]\). Group by \(s\) and use the standard bound
+\(p(s)\le e^{C\sqrt s}\) for the partition function. Retaining part of
+the exponential decay to control the infinite sum,
+\[C\sqrt s-\frac{crs}2
+=\Bigl(C\sqrt s-\frac{crs}4\Bigr)-\frac{crs}4
+\le\frac{C^2}{cr}-\frac{crs}4,\] so \[\sum_{s\ge1}se^{C\sqrt s-crs/2}
+\le e^{C^2/(cr)}\sum_{s\ge1}se^{-crs/4}
+\ll r^{-2}e^{C^2/(cr)}\le e^{C''/r}\] after enlarging the absolute
+constant \(C''\) to absorb \(r^{-2}\) (\(r\le1\)). The total error is
+therefore \(O\bigl(n^{-1/2}e^{C''/r}\bigr)\), uniformly in \(\lambda\)
+and \(\mu\). If \(r\ge A/\log n\) then \(e^{C''/r}\le n^{C''/A}\);
+choosing \(A>4C''\) makes the error \(O(n^{-1/4})\), and
+\[\sup_{r\ge A/\log n}\frac{n^{-1/4}}r
+\le\frac{\log n}{An^{1/4}}\longrightarrow0,\] so the error is \(o(r)\)
+uniformly in the stated range. Hence
+\(S_\lambda(\mu)/f^\lambda\ge r-o(r)>0\) for \(n\) large. \(\square\)
+
+\section{The long-row strip}
+
+Throughout this section \(\lambda=(n-k,\alpha)\), \(\alpha\vdash k\),
+and \(A_j=T_{1^j}^+(\tau)=\sum_{\nu\le\tau}\binom{m_1(\nu)}j>0\),
+positivity coming from the term \(\nu=1^n\). We first record the cutoff
+characterisation used in both strips: \(\nu\le_{\mathrm{lex}}\tau\) if
+and only if the multiplicity vectors \((m_d)_{d\ge2}\) compare
+lexicographically when read in decreasing order of \(d\), the first
+index \(d_0\) at which they differ deciding the order. In particular, if
+\(m'_d\le m_d\) for all \(d\ge2\) and \(|\nu'|=|\nu|\), then
+\(\nu'\le_{\mathrm{lex}}\nu\).
+
+{\itshape \textbf{Lemma 5.1 (R1, marked compression).} For all \(n,\tau,\rho\),
+\(0\le T_\rho^+(\tau)\le A_{\ell(\rho)}(\tau)\).\par}
+
+\emph{Proof.} Non-negativity is clear since \(\epsilon_+=1\). A source
+object is a pair consisting of \(\nu\le\tau\) and, for each \(d\), a
+choice of \(r_d=m_d(\rho)\) marked parts of size \(d\). Encode the
+unmarked parts by gaps: \(m_d=r_d+\sum_{j=0}^{r_d}a_{d,j}\), where
+\(a_{d,j}\) is the number of unmarked \(d\)-parts in the \(j\)-th gap.
+Order the marked slots by increasing part size of \(\rho\), the \(s\)-th
+slot having length \(d_s\). Define the image as follows. The background
+multiplicities are \(m'_d=a_{d,0}\) for \(d\ge2\); the front gap of ones
+is \(b_0=a_{1,0}\); and the gap attached to the \(s\)-th slot is
+\(b_s=d_s(1+a_{d_s,j})-1\), where \(j\) indexes that slot among the
+marked parts of its size: that is, the \(1+a\) parts of size \(d_s\)
+consisting of the marked part and its gap are split into ones, one of
+which becomes a marked \(1\). Total size is preserved term by term, and
+\(m'_d=a_{d,0}\le m_d\) for \(d\ge2\), so by the cutoff characterisation
+the image partition \(\nu'\) satisfies
+\(\nu'\le_{\mathrm{lex}}\nu\le\tau\). Decoding is unique: the slot order
+is fixed, so \(d_s\) is known, \(d_s\mid b_s+1\), and
+\(a_{d_s,j}=(b_s+1)/d_s-1\) recovers every gap. The target objects are
+exactly pairs \((\nu',\text{a choice of }\ell(\rho)\text{ marked
+ones})\) with \(\nu'\le\tau\), counted by \(A_{\ell(\rho)}\).
+\(\square\)
+
+{\itshape \textbf{Lemma 5.2 (R2, adjacent ratio).} For \(2\le j\le n/2\),
+\[(n-j)A_j\le(j+3)A_{j+1}+2A_{j+2},\tag{5.1}\] and
+\(q:=\max_{2\le j\le k}A_{j-1}/A_j\) satisfies
+\(q\le\frac{8k}n+\sqrt{\frac8n}\), uniformly in \(\tau\).\par}
+
+\emph{Proof.} Term by term,
+\(\sum_\nu(n-m_1)\binom{m_1}j=(n-j)A_j-(j+1)A_{j+1}\), where
+\(m_1=m_1(\nu)\) and the sum is over \(\nu\le\tau\). We bound the left
+side by a splitting injection. An object counted by
+\((n-m_1)\binom{m_1}j\) consists of \(\nu\), \(j\) marked ones, a part
+size \(d\ge2\), an integer \(1\le r\le m_d(\nu)\), and a position
+\(p\in[d]\). Split \(r\) parts of size \(d\) into \(rd\) ones, obtaining
+\(\nu'<_{\mathrm{lex}}\nu\); encode the image by
+\((\nu',a=rd,d\mid a,p,\text{marked set})\). This is reversible: \(a\)
+and the divisor \(d\) recover \(r=a/d\), and \(p\) is recorded. Hence
+\[\sum_\nu(n-m_1)\binom{m_1}j
+\le\sum_\nu\sum_{a\ge1}\sigma_1(a)\binom{m_1-a}j,\] where \(\sigma_1\)
+is the divisor-sum function. Fix \(m=m_1'\) in the image. Since
+\(S(A):=\sum_{a\le A}\sigma_1(a)\le A^2\), Abel summation gives
+\(\sum_a\sigma_1(a)\binom{m-a}j \le\binom{m+1}{j+2}+\binom{m}{j+2}\le2\binom{m+1}{j+2}\),
+as is also seen from the generating function
+\([x^{m-1}]\frac{x(1+x)}{(1-x)^3}\cdot\frac{x^{j-1}}{(1-x)^j}\); the
+case \(j=0\) is checked separately and is not needed below. Summing over
+\(\nu'\) and combining with the identity above gives (5.1).
+
+Cauchy--Schwarz applied to
+\(\binom{m}{j-1}^2/\binom{m}{j-2} =[\binom{m}{j-1}+j\binom{m}j]/(j-1)\)
+gives, for \(j\ge2\),
+\[A_{j-1}^2\le\frac{A_{j-2}(A_{j-1}+jA_j)}{j-1}.\tag{5.2}\] Apply (5.1)
+at index \(j-2\) and write \(u=A_{j-1}/A_j\); then
+\((n-j+2)(j-1)u^2\le((j+1)u+2)(u+j)\). For \(2\le j\le k\le n/2\) the
+quadratic coefficient is at least \((n/2)(j-1)\) and the linear
+coefficient at most \(2j^2\) in the relevant normalisation; solving the
+quadratic inequality gives the effective bound \(u\le8k/n+\sqrt{8/n}\),
+uniformly in \(\tau\). \(\square\)
+
+{\itshape \textbf{Proposition 5.3 (R3, effective seed and \(k=o(n)\) form).} If
+\(k\le n/128\) and \(n\ge2048\), then
+\(S_{(n-k,\alpha)}(\tau)>S_{h_n}(\tau)\) for all \(\alpha\vdash k\) and
+all \(\tau\). Consequently, for every \(k(n)=o(n)\) the same strict
+inequality holds simultaneously for \(2\le k\le k(n)\), all
+\(\alpha\vdash k\) and all \(\tau\), for all sufficiently large \(n\).\par}
+
+\emph{Proof.} By (2.1), Lemma 5.1 and \(A_{k-b}/A_k\le q^b\),
+\[S_{(n-k,\alpha)}\ge f^\alpha A_k
+\Bigl[1-\frac{2q}{1-2q}-\frac{A_0}{A_k}\Bigr]\qquad(q<1/2),\] using
+\(N_b\le2^b\). Equation (5.1) at \(j=0\) reads \(nA_0\le3A_1+2A_2\), so
+\(A_0/A_k\le(3q+2)/n\). The hook sum satisfies
+\(S_{h_n}=H_1-H_0\le A_1+A_0\le A_k[q+(3q+2)/n]\), since
+\(|H_1|\le A_1\) and \(|H_0|\le A_0\) because \(|\epsilon|=1\). If
+\(q\le1/8\) and \(n\ge9\), the left factor is at least \(2/3-(3q+2)/n\)
+while the right side is at most \(1/8+(3q+2)/n\), so strict domination
+holds pointwise in \(\tau\). The condition \(q\le1/8\) follows from
+Lemma 5.2 when \(k\le n/128\) and \(n\ge2048\), since then
+\(8k/n\le1/16\) and \(\sqrt{8/n}\le1/16\). For general \(k(n)=o(n)\),
+Lemma 5.2 gives \(q\le8k(n)/n+\sqrt{8/n}=o(1)\), so \(q\le1/8\)
+eventually, uniformly for \(2\le k\le k(n)\). Note that the long-row
+argument uses neither the hook lower bound nor the smoothing estimates
+of Section 6; its constants are effective. \(\square\)
+
+\section{Truncated blocks and coefficient
+lemmas}
+
+We now turn to the long-column strip, where signs are present. For
+\(r\ge1\) put \[C_r=\prod_{d\le r}\bigl(1-(-1)^{d-1}x^d\bigr)^{-1}
+=\prod_{\substack{d\le r\\ d\ \mathrm{odd}}}(1+x^d)
+\prod_{r/2<d\le r}\frac1{1-x^{2d}}\succeq0,\] where \(\succeq,\preceq\)
+denote coefficientwise comparison. The factorisation is obtained by
+writing each factor as \((1+(-1)^{d-1}x^d)/(1-x^{2d})\) and cancelling
+the factors \(1-x^e\) for even \(e\le r\) between numerator and
+denominator. For odd \(L\) put \(w=x/(1-x)\), \(M_j(n;L)=[x^n]w^jC_L\),
+\(c_i^{(L)}=[x^i]C_L\) and
+\(S_m^{(L)}=\sum_{i\le m}c_i^{(L)}=M_1(m+1;L)\). The coefficient
+\(c_i^{(L)}\) counts objects consisting of distinct odd parts at most
+\(L\) together with unrestricted even parts in \((L,2L]\); in particular
+\(c_i^{(L)}\ge1\) for \(i\ne2\) by direct construction, so
+\(S_m^{(L)}\ge m\) for \(m\ge1\). Also
+\(M_j(N;L)=\sum_ic_i^{(L)}\binom{N-i-1}{j-1}\) for \(j\ge1\), and
+\(M_j(\cdot;L)\) is non-decreasing in \(n\) for \(j\ge1\).
+
+A \emph{truncation vector} \(v=(t_r)_{r\ge2}\) has finite support; write
+\(s=\max v\) (with \(s=0\) for the empty vector) and \(L(v)=s\) if \(s\)
+is odd, \(s-1\) if \(s\) is even, and \(1\) if \(v\) is empty. The
+truncated block \(Q_v\) is defined by \(Q^{(1)}=1/(1-x)\) and
+\[Q^{(r)}=C_{r-1}\sum_{a=0}^{t_r-1}\bigl((-1)^{r-1}x^r\bigr)^a
++\bigl((-1)^{r-1}x^r\bigr)^{t_r}Q^{(r-1)},\] with \(Q_v=Q^{(r)}\) for
+any \(r\) above the support. If \(v\) is completed with ones to total
+\(n\), giving the endpoint \(\tau\), then \(H_j(\tau)=[x^n]w^jQ_v\) for
+\(j\ge0\); below \(H_j\) also denotes this coefficient, with \(L=L(v)\)
+equal to \(R\) or \(R-1\), where \(R\) is the largest part of \(\tau\).
+The marked generating function \(F_\rho(v)\) is defined by the same
+recursion with marking: writing \(d=\max v\), \(t=m_d(v)\),
+\(s_\rho=m_d(\rho)\), \(e=(-1)^{d-1}\), \(v'\) for the block below
+\(d\), \(u_d=(-1)^{d-1}x^d/(1-(-1)^{d-1}x^d)\) and
+\(U=\prod_du_d^{m_d(\rho)}\),
+\[F_t=\Bigl[\sum_{a<t}\binom{a}{s_\rho}(ex^d)^a\Bigr]
+C_{d-1}\!\!\prod_{d'<d}u_{d'}^{m_{d'}(\rho)}
++\binom{t}{s_\rho}(ex^d)^tF_{v'},\qquad
+Q_t=C_{d-1}\sum_{a<t}(ex^d)^a+(ex^d)^tQ_{v'}.\] Then
+\([x^n]F_\rho(v)=T_\rho^-(\tau)\): by Section 5 the lexicographic order
+is the multiplicity-vector order, so the initial segment splits
+according as \(m_d=a<t\), where the lower layers are unrestricted and
+form a complete block, or \(a=t\), where the lower layers are at most
+\(v'\); in a complete block the \(d\)-part factor
+\(\sum_a\binom{a}{s}(ex^d)^a=(ex^d)^s/(1-ex^d)^{s+1}\) divided by the
+\(C\)-factor \(1/(1-ex^d)\) is \(u_d^s\), giving the displayed complete
+block term. In particular \(F_{1^\ell}(v)=w^\ell Q_v\) since \(u_1=w\),
+and \(F_\rho(v)=0\) if \(\rho\) has a part larger than \(s\). Write
+\(\ell=\ell(\rho)\),
+\(\mathrm{Slack}_v^\sigma=w^\ell Q_v-\sigma F_\rho(v)\) for
+\(\sigma=\pm1\), and \(H=w^\ell-\sigma U\succeq0\), the last because the
+coefficientwise absolute series of \(u_d\) is \(x^d/(1-x^d)\preceq w\)
+and products obey the triangle bound.
+
+Two recursion identities are used constantly. If \(s_\rho\ge1\) then
+\[F_t=ex^d\bigl[F_{t-1}(\rho)+F_{t-1}(\rho-e_d)\bigr],\] by Pascal's
+identity \(\binom{b-1}{s}+\binom{b-1}{s-1}=\binom{b}{s}\) applied to the
+complete-block coefficients and the tail term. If \(s_\rho=0\) and \(d\)
+is even, \(Q_t=C_{d-1}-x^dQ_{t-1}\) and
+\(F_t=F^{\mathrm{full}}_{<d}-x^dF_{t-1}\); if \(s_\rho=0\) and \(d\) is
+odd,
+\[\mathrm{Slack}_t=\sum_{a<t}x^{da}\mathrm{Slack}^{\mathrm{full}}_{d-1}
++x^{dt}\mathrm{Slack}_{v'},\qquad
+\mathrm{Slack}^{\mathrm{full}}_{d-1}
+=C_{d-1}\Bigl(w^\ell-\sigma\!\!\prod_{d'<d}u_{d'}^{m_{d'}(\rho)}\Bigr)
+\succeq0.\]
+
+{\itshape \textbf{Lemma 6.1 (explicit shift).} For odd \(L\ge3\),
+\(x^2C_{L-2}\preceq C_L+x^2\), and the difference \(C_L-x^2C_{L-2}\)
+equals \(-1\) at \(x^2\) and is nonnegative elsewhere; the same
+injection gives \(x^{L+1}C_{L-2}\preceq C_L\).\par}
+
+\emph{Proof.} Put
+\(B'=C_{L-2}/(1+x^{L-1}) =\prod_{\text{odd }d\le L-2}(1+x^d) \prod_{\text{even }L+1\le e\le2L-2}(1-x^e)^{-1}\succeq0\).
+Then \(C_L=B'/(1-x^L)\) and \(x^2C_{L-2}=(x^2+x^{L+1})B'\), so with
+\(b'_m=[x^m]B'\) the difference has coefficients
+\(D_m=\sum_{k\ge0}b'_{m-kL}-b'_{m-2}-b'_{m-L-1}\). We have \(D_2=-1\).
+For \(m\ne2\) we inject the two subtracted classes into the layers \(k\)
+of the first sum. The \(X\) class (objects of total \(m-2\)) has four
+cases according to the set \(E\) of even parts and the set \(O\) of odd
+parts: if \(E\) is nonempty with \(\max E\le2L-4\), increase the largest
+even part by \(2\) (layer \(k=0\)); if \(E\) contains \(2L-2\), delete
+one such part (layer \(k=2\)); if \(E\) is empty and \(\max O\le L-4\),
+increase the largest odd part by \(2\) (layer \(k=0\), recognised by the
+gap feature \(\max O-2\notin O\)); if \(E\) is empty and \(\max O=L-2\),
+delete it (layer \(k=1\)). The \(Y\) class (objects of total \(m-L-1\))
+has five cases: if \(1\notin O\) and not (\(E\) empty and
+\(L-2\notin O\)), adjoin \(1\) (layer \(k=1\)); if \(1\notin O\), \(E\)
+empty and \(L-2\notin O\), adjoin the even part \(L+1\) (layer \(k=0\));
+if \(1\in O\) and \(E\) empty, adjoin \(L+1\) (layer \(k=0\)); if
+\(1\in O\), \(E\) nonempty and \(\max E\le2L-4\), delete \(1\) and
+increase the largest even part by \(2\) (layer \(k=1\)); if \(1\in O\)
+and \(E\) contains \(2L-2\), delete \(1\) and one \(2L-2\) (layer
+\(k=3\)). Comparing, layer by layer, the features (\(E\) empty or not,
+\(\max E\), whether \(1\in O\)) shows the images are pairwise disjoint,
+and each case is reversible from its image. The second assertion uses
+only the \(Y\) injection: \(x^{L+1}C_{L-2}=(x^{L+1}+x^{2L})B'\), the
+\(k=2\) terms cancel in the difference, and the \(Y\) injection maps
+objects of total \(m-L-1\) into layers \(0,1,3\). \(\square\)
+
+{\itshape \textbf{Lemma 6.2 (C4/C5/C6).} For every truncation vector \(v\),
+\(Q_v\succeq0\) (C4); if \(s=\max v\) is even, \(Q_v\preceq C_{s-1}\)
+(C5); and for odd \(L\ge L(v)\), \(x^{L+1}Q_v\preceq C_L\) (C6).\par}
+
+\emph{Proof.} First the gap step: if \(x^{L-1}Q_v\preceq C_{L-2}\) then
+\(x^{L+1}Q_v\preceq x^2C_{L-2}\preceq C_L+x^2\) by Lemma 6.1, and the
+left side has no \(x^2\) term since \(L+1\ge4\), so C6 at level \(L\)
+follows from C6 at level \(L-2\); only base cases are needed. We induct
+on \(s\). If \(s\) is odd,
+\(Q_v=C_{s-1}\sum_{a<t}x^{sa}+x^{st}Q_{v'}\succeq0\). If \(s\) is even
+and \(t\) is even, pairing successive terms gives
+\((1-x^s)C_{s-1}(1+x^{2s}+\cdots)+x^{st}Q_{v'}\succeq0\), since the
+positive factorisation of \(C_{s-1}\) contains the factor \(1/(1-x^s)\).
+If \(s\) is even and \(t\) is odd, pairing leaves the remainder
+\(x^{s(t-1)}(C_{s-1}-x^sQ_{v'})\), nonnegative by the inductive C6 at
+\(L=s-1\). This proves C4. C5 follows from the identity
+\(C_{s-1}-Q_v=x^sQ_{v^{(t-1)}}\) and C4. For the C6 base cases: if \(s\)
+is odd and \(L=s\), then \(x^{L+1}Q_v\preceq C_{L-1}S+x^{Lt}C_L=C_L\)
+where \(S=\sum_{a<t}x^{La}\), using \(x^{L+1}C_{L-1}\preceq C_{L-1}\)
+since the positive factorisation contains \(1/(1-x^{L+1})\). If \(s\) is
+even and \(L=s+1\), C5 gives \(Q_v\preceq C_{s-1}=C_{L-2}\) and Lemma
+6.1 gives \(x^{L+1}C_{L-2}\preceq C_L\). The remaining level
+\(L=s-1=L(v)\) follows from C5 and \(x^sC_{s-1}\preceq C_{s-1}\), giving
+\(x^sQ_v\preceq C_{s-1}\). Larger odd \(L\) follow by the gap step.
+\(\square\)
+
+{\itshape \textbf{Lemma 6.3 (FB).} For odd \(1\le k<L\),
+\(G_{L,k}:=(C_L-xC_k)/(1-x^2)\succeq0\); consequently
+\(F_{L,k}:=(C_L-xC_k-(1-x))/(1-x)^2\succeq0\) with non-decreasing
+coefficients.\par}
+
+\emph{Proof.} Write \(A_r=C_r/(1+x)=N_rD_r\) with
+\(N_r=\prod_{\text{odd }3\le d\le r}(1+x^d)\) and
+\(D_r=\prod_{\text{even }r<e\le2r}(1-x^e)^{-1}\). Then
+\(G_{L,k}=N_kH_{L,k}\) with \(H_{L,k}=(N'D_L-xD_k)/(1-x)\) and
+\(N'=\prod_{\text{odd }k<d\le L}(1+x^d)\), so it suffices to show
+\(H_{L,k}\succeq0\). In the adjacent case \(k=L-2\),
+\[H_{L,L-2}=\frac{D_{L-2}}{1+x^{L-1}}
+\Bigl[1+\frac{x^{2L}}{(1-x)(1-x^L)}\Bigr]\succeq0,\] since \(D_{L-2}\)
+contains \(1/(1-x^{L-1})\) and dividing by \(1+x^{L-1}\) turns it into
+\(1/(1-x^{2L-2})\). For the step \(H_{L,k}\succeq H_{L,k+2}\), algebra
+gives the difference as \(\frac{x^{k+2}}{1-x}B\) with
+\(B=N'_rD_L-D_r+x^{r+1}D_r+x^{2r}D_r\), \(r=k+2\). The induction
+hypothesis gives
+\(\operatorname{prefix}_m(N'_rD_L)\ge\operatorname{prefix}_{m-1}(D_r)\),
+and deleting a least even part injects to give
+\(d_m\le\operatorname{prefix}_{m-r-1}(D_r)\) for the coefficients
+\(d_m\) of \(D_r\), since the image total determines the deleted part.
+Hence \(\operatorname{prefix}_m(B)\ge0\) for all \(m\), which is the
+required coefficientwise statement after division by \(1-x\). Induction
+downward from \(k=L-2\) completes the proof. The consequence follows
+from \(F_{L,k}=((1+x)G_{L,k}-1)/(1-x)\) and the constant term \(1\) of
+\(G_{L,k}\), by direct coefficient computation. \(\square\)
+
+{\itshape \textbf{Lemma 6.4 (P).} For odd \(L\) and \(\max v\le L\),
+\(P_{L,v}:=(C_L-xQ_v-(1-x))/(1-x)^2\succeq0\).\par}
+
+\emph{Proof.} Induct on \(s=\max v\). If \(s\le1\) then \(Q_v=C_1\) and
+this is \(F_{L,1}\) from Lemma 6.3. If \(s\) is even, C5 gives
+\(Q_v\preceq C_{s-1}\), so \(P_{L,v}\succeq F_{L,s-1}\succeq0\). If
+\(s\) is odd and at least \(3\), the identity
+\(P_{L,v}=(1-x^{st})F_{L,s}+x^{st}P_{L,v'}\) holds because
+\(C_s-Q_v=x^{st}(C_s-Q_{v'})\); the coefficients of \(F_{L,s}\) are
+non-decreasing by Lemma 6.3, so the first term is nonnegative, and the
+second is nonnegative by induction. \(\square\)
+
+{\itshape \textbf{Lemma 6.5 (C9, main-term lower bound, \(j\ge2\)).}
+\(H_j\ge\sum_{a=1}^LM_{j-1}(n-a;L)\) for \(j\ge2\). The bound is false
+for \(j=1\) in general and is used below only for \(j\ge2\).\par}
+
+\emph{Proof.} The difference of the two sides is the coefficient of
+\((Q_\tau-(1-x^L)C_L)/(1-x)^j\) at the corresponding index. If the
+largest part \(R\) is odd,
+\(Q_\tau-(1-x^R)C_R=C_{R-1}(S-1)+x^{Rt}Q'\succeq0\) where
+\(S=\sum_{a<t}x^{Ra}\) and \(t=m_R(\tau)\). If \(R\) is even and \(t\)
+is even or odd at least \(3\), the identity
+\(Q_\tau-(1-x^L)C_L=x^L(1-x)C_L+x^{2R}Q^{(t-2)}\succeq0\) applies. The
+only possible deficit case is \(R\) even, \(t=1\), where the difference
+equals \([x^{n-R+1-j}](C_L-xQ')/(1-x)^j\); Lemma 6.4 gives
+\(C_L-xQ'=(1-x)+(1-x)^2P_{L,v'}\), hence
+\((C_L-xQ')/(1-x)^j\succeq1/(1-x)^{j-1}\) for \(j\ge2\), with margin at
+least \(\binom{N+j-2}{j-2}\) at \(N=n-R+1-j\ge0\). For \(j=1\) the bound
+fails, for example at \(\tau=(12,5,3,1,1,1)\), \(n=23\), \(L=11\), where
+\(H_1=62<64=\sum_{a=1}^{11}M_0(23-a;11)\); the assembly uses the lower
+bound only at \(j=k\ge2\) and \(j=2\), and uses \(H_1\) only through
+upper bounds, so this does not affect the argument. \(\square\)
+
+{\itshape \textbf{Lemma 6.6 (C10, upper bound, \(j\ge2\)).} \(H_j\le M_j(n+1;L)\)
+for \(j\ge2\).\par}
+
+\emph{Proof.} Lemma 6.4 gives \(C_L-xQ_\tau=(1-x)+(1-x)^2P_{L,\tau}\),
+so \[H_j=[x^{n+1}]w^jxQ_\tau
+=M_j(n+1;L)-[x^{n+1}]w^j(1-x)-[x^{n+1}]w^j(1-x)^2P_{L,\tau}.\] For
+\(j\ge2\), \(w^j(1-x)=xw^{j-1}\) and \(w^j(1-x)^2=x^2w^{j-2}\) have
+nonnegative coefficients, and \(P_{L,\tau}\succeq0\), so both subtracted
+terms are nonnegative. For \(j=1\) the same identity gives
+\(H_1=M_1(n+1;L)-(p_n-p_{n-1})\) with \(p\) the coefficients of
+\(P_{L,\tau}\), whose monotonicity is not proved; \(H_1\) is bounded
+quantitatively in Section 7 instead. \(\square\)
+
+{\itshape \textbf{Lemma 6.7 (QL).} For odd \(d\) and \(\max v\le d\),
+\(wC_{d-1}\succeq x^dQ_v\), that is,
+\([x^m]Q_v\le\sum_{i\le m+d-1}c_i^{(d-1)}\).\par}
+
+\emph{Proof.} We use the prefix comparison
+\(P_M^{(r-2)}\le P_{M+2}^{(r)}\) for even \(r\), where
+\(P_M^{(r)}=\sum_{i\le M}c_i^{(r)}\), proved by pairing alternating
+prefix sums and using step-\(r\) monotonicity
+\(c_{i+r}^{(r)}\ge c_i^{(r)}\) from \((1-x^r)C_r=C_{r-1}\succeq0\).
+Induct on \(d\) and then on \(s=\max v\). If \(s\le d-2\), apply QL at
+\(d-2\) and then the prefix comparison (the case \(d=3\), \(s\le1\) is
+direct). If \(s=d-1\), use C5, the identity
+\(C_{d-2}=(1+x^{d-1})C_{d-1}\), and step-\(d\) monotonicity summed over
+the relevant window. If \(s=d\), write
+\(q_m=\sum_{a<t}c_{m-da}^{(d-1)}+q'_{m-dt}\) for the coefficients of
+\(Q_v\); the index sets occurring are disjoint subsets of the prefix
+\(P_{m-dt+d-1}^{(d-1)}\) after the inductive bound on \(q'\), which
+gives the claim. \(\square\)
+
+{\itshape \textbf{Lemma 6.8 (PL, prefix bound).} For odd \(L\) and
+\(\max v\le L\), \(\sum_{i\le m}[x^i]Q_v\le\sum_{i\le m+L}c_i^{(L)}\),
+equivalently \((C_L-x^LQ_v)/(1-x)\succeq0\).\par}
+
+\emph{Proof.} Induct on \(L\). With \(S_L(v)=(C_L-x^LQ_v)/(1-x)\) the
+identity \(S_L(v)=x^2S_{L-2}(v)+(C_L-x^2C_{L-2})/(1-x)\) holds, and the
+second term has prefix sums \(1,2,1\) and then non-decreasing, by Lemma
+6.1, hence is coefficientwise nonnegative after the prefix check. If
+\(\max v\le L-2\) use the induction hypothesis; if \(\max v=L-1\) use
+C5; if \(\max v=L\) use
+\(S_L(v)=x^{Lt}S_L(v')+C_{L-1}(1+\cdots+x^{Lt-1})\). \(\square\)
+
+{\itshape \textbf{Lemma 6.9 (LC and shift).} For odd \(L'<L\) and \(j\ge1\),
+\(M_j(N;L')\le M_j(N+1;L)\); and \(c_{k+L}^{(L)}\ge c_k^{(L')}\).\par}
+
+\emph{Proof.} Lemma 6.3 gives \(G=(C_L-xC_{L'})/(1-x^2)\succeq0\), and
+\(M_j(N;L)-M_j(N-1;L')=[x^N]x(1+x)w^{j-1}G\ge0\). For the shift, Lemma
+6.1 gives \(c_N^{(r)}\ge c_{N-2}^{(r-2)}\) for \(N\ne2\); chaining
+downward and using step monotonicity from
+\((1-x^{L'})C_{L'}=C_{L'-1}\succeq0\) gives the claim. \(\square\)
+
+{\itshape \textbf{Lemma 6.10 (SM, exact smoothing).} If \(B\succeq0\) then
+\(|[x^m]UB|\le\beta(\rho)[x^m]w^\ell B\), where
+\(\beta(\rho)=\prod_{d_i\ge2}d_i^{-1}\) if \(\rho\) contains a part
+\(1\), and otherwise \(\beta(\rho)\) is the same product with one
+smallest part removed (so \(\beta=1\) if \(\ell=1\)). In particular
+\(\beta(\rho)\le1/2\) for \(\rho\ne1^\ell\), \(\ell\ge2\), with equality
+only for \(\rho=(2,1^{\ell-1})\) and \(\rho=(2,2)\).\par}
+
+\emph{Proof.} The coefficientwise absolute series of \(u_d\) is
+\(a_d=x^d/(1-x^d)\preceq w\). Consider the operators
+\(Pb(m)=\sum_{i<m}b_i\) (multiplication by \(w\)) and
+\(T_db(m)=\sum_{a\ge1}b_{m-ad}\) (multiplication by \(a_d\)). If \(b\)
+is non-decreasing then \(T_db(m)\le\frac1dPb(m)\), because the blocks
+\([m-ad,m-ad+d)\) are disjoint and \(b_i\ge b_{m-ad}\) on each block;
+moreover \(T_db\) is non-decreasing and \(PT_d=T_dP\). If \(\rho\)
+contains ones, \(b_0=P^{\ell-s}B\) is non-decreasing, where \(s\) is the
+number of parts at least \(2\); apply the operators \(T_{d_i}\) one at a
+time, moving each \(P\) inward. If \(\rho\) has no ones, first majorise
+one smallest part's factor \(a_{d_{\min}}\) by \(w\). There is no shift
+loss and no \(o(1)\) term. \(\square\)
+
+{\itshape \textbf{Lemma 6.11 (background bound, \(j\ge2\)).} Let \(d\ge2\), let
+\(Q'\) be the block below \(d\), let \(j\ge2\), and let \(L_d=d\) if
+\(d\) is odd and \(d-1\) if \(d\) is even. Then
+\([x^N]w^j|C_d-Q'|\le2M_j(N+2;L_d)\), where \(|C_d-Q'|\) is the
+coefficientwise absolute series.\par}
+
+\emph{Proof.} We have \(|C_d-Q'|\preceq C_d+Q'\). Also
+\([w^jC_d]_N\le M_j(N+1;L_d)\), using \((1+x^d)C_d=C_{d-1}\), hence
+\(C_d\preceq C_{d-1}\), when \(d\) is even; and
+\([w^jQ']_N\le M_j(N+1;L(Q'))\le M_j(N+2;L_d)\) by Lemma 6.6 and Lemma
+6.9. Adding gives the claim. The case \(j=1\) is not asserted: the
+prefix bound alone gives a shift by \(L'\le d-1\), unbounded in \(d\),
+and the \(j=1\) background term is treated separately in Section 8.2.
+\(\square\)
+
+\section{Smoothing: P3 and P1}
+
+{\itshape \textbf{Theorem 6.12 (P3).}
+\(\sup_{L\ \mathrm{odd}}c_m^{(L)}/S_{m-1}^{(L)}=O(m^{-2/5})\), uniformly
+for unbounded \(L\); the constant is not made effective.\par}
+
+\emph{Proof.} Count triples \((\mathrm{obj},a,u)\) where
+\(\mathrm{obj}\) is an object counted by \(c_m^{(L)}\), \(a\) is a part
+size occurring in it, and \(1\le u\le a\) is a multiplicity parameter;
+the number of triples is \(\sum_{\mathrm{obj}}\ell(\mathrm{obj})\),
+where \(\ell(\mathrm{obj})\) is the number of parts. Deleting \(u\)
+parts of size \(a\) gives an object of the same type and size
+\(m-ua<m\); given the image, \(\delta=m-|\text{image}|=ua\), so the
+number of preimages is at most the divisor count \(\tau(\delta)\). Hence
+\(\sum\ell(\mathrm{obj})\le\tau_{\max}(m)S_{m-1}^{(L)}\) with
+\(\tau_{\max}(m)=O(m^{3/80})\) by the standard estimate
+\(\tau(\delta)=O_\varepsilon(\delta^\varepsilon)\). Take
+\(E=\lfloor m^{7/16}\rfloor\) and split by \(\ell(\mathrm{obj})\ge E\)
+or \(<E\). The first class has proportion
+\(O(m^{3/80-7/16})=O(m^{-2/5})\) by the triple count. The second class
+has at most \(Em^{E-1}\) objects; if it is nonempty then some part
+exceeds \(m/E\) (the average part size), and every part is at most
+\(2L\), so \(L>m/(2E)\asymp m^{9/16}\), in which case distinct odd parts
+alone give \(S_{m-1}^{(L)}\ge2^{\sqrt{m-1}-1}\), so its proportion is
+\(o(m^{-2/5})\). The exponent \(2/5>1/3\) is what the convolution step
+below requires. \(\square\)
+
+{\itshape \textbf{Theorem 6.13 (P1).} If \(k(n)=o(n)\) then
+\(\sup_{L\ \mathrm{odd},\,1\le j\le k(n)}M_{j-1}(n;L)/M_j(n;L)\to0\).
+Consequently, for each fixed shift \(a\),
+\(M_j(n-a;L)=(1-o(1))M_j(n;L)\) uniformly in \(L\) and \(j\le k(n)\).\par}
+
+\emph{Proof.} The case \(j=1\) is Theorem 6.12. For \(j\ge2\) write
+\(b_m=M_{j-1}(m;L)\), non-decreasing in \(m\); then
+\(M_j(n)=\sum_{m<n}b_m\ge Ab_{\,n-A}\) for each fixed \(A\), so it
+suffices to prove fixed-shift stability \(b_n/b_{n-A}\to1\) uniformly,
+after which the \(\limsup\) of the ratio is at most \(1/A\) with \(A\)
+arbitrary. For \(j=2\),
+\(b_n/b_{n-A}=S_{n-1}/S_{n-A-1}\le\prod_s(1+\varepsilon_s)\to1\) with
+\(\varepsilon_s=O(s^{-2/5})\) by Theorem 6.12. For \(j\ge3\) put
+\(r=j-3\) and write \(b_n=\sum_td_t\binom{N}{r}\),
+\(b_{n-A}=\sum_td_t\binom{N-A}{r}\) with \(N=n-t-2\) and
+\(d_t=S_t^{(L)}\). Split at \(N>S\): in the main range the binomial
+ratio is at most \([(S+1)/(S-r-A+2)]^A\to1\) when \((r+A)/S\to0\); in
+the tail \(N\le S\) the contribution is at most \(d_n\binom{S+1}{r+1}\),
+against the denominator lower bound \(d_{\,n-A-2-T}\binom{T+1}{r+1}\).
+Choose parameters in two ranges. If \(r\le n^{1/4}\), take
+\(S=\lfloor n^{3/10}\rfloor\) and \(T=\lfloor n^{7/20}\rfloor\); then
+\(\bar\varepsilon_nT=O(n^{-1/20})\) and the tail binomial factor is
+\(O(n^{-1/20})\), where
+\(\bar\varepsilon_n=\sup_{s\ge n/2}\varepsilon_s =O(n^{-2/5})\) by
+Theorem 6.12, so \(\bar\varepsilon_nT=O(n^{-2/5+7/20})=O(n^{-1/20})\).
+If \(r>n^{1/4}\), take \(S=\lceil\sqrt{(r+1)n}\,\rceil\) and \(T=4S\);
+the tail binomial factor is at most \((2/3)^{r+1}\) and the \(d\)-factor
+is \(\exp(O(n^{-2/5}\sqrt{rn}))=\exp(o(r))\), since
+\(n^{1/10}/\sqrt r\le n^{-1/40}\). In both ranges \(T=o(n)\), so the
+indices in \(d_n/d_{n-A-2-T}\le(1+\bar\varepsilon_n)^{A+2+T}\) lie above
+\(n/2\) for large \(n\). The hypothesis \(j=o(n)\) is necessary: at
+\(L=1\) the ratio is approximately \(j/n\). \(\square\)
+
+\subsection{\texorpdfstring{7. Upper bounds for \(H_1\) and the
+difference lemma at
+\(L=5\)}{7. Upper bounds for H\_1 and the difference lemma at L=5}}
+
+The assembly needs an upper bound for \(H_1\) of two strengths: a crude
+bound \(H_1\le2M_1(n+1;L)\), sufficient for \(k\ge3\), and a sharp bound
+at \(L=5\), needed only for \(k=2\) at endpoints \(R=5,6\). The sharp
+bound rests on a difference estimate for the coefficients of \(C_5\)
+which we prove exactly; the corresponding estimate for odd \(L\ge7\) is
+open and is not used.
+
+{\itshape \textbf{Lemma 7.1 (crude \(H_1\) bound).} If \(R\) is odd, \(R\ge3\),
+then \(H_1\le2M_1(n+1;L)\) unconditionally; if \(R\) is even, C5 gives
+\(H_1\le M_1(n;L)\) directly.\par}
+
+\emph{Proof.} Only the odd case needs argument. Strip the top layer:
+\(Q_\tau=C_{L-1}\sum_{a<t}x^{La}+x^{Lt}Q_{v'}\) with \(t=m_L(\tau)\),
+and \(C_{L-1}\sum_{a<t}x^{La}=C_L(1-x^{Lt})\). Hence, with \(n'=n-Lt\)
+and \(h(v,m)=\sum_{i<m}[x^i]Q_v\),
+\(H_1=S_{n-1}^{(L)}-S_{n'-1}^{(L)}+h(v',n')\) and
+\(D:=M_1(n+1;L)-H_1=c_n^{(L)}+S_{n'-1}^{(L)}-h(v',n')\). By C6,
+\(x^{L+1}Q_{v'}\preceq C_L\), so
+\(h(v',n')\le S_{n'+L}^{(L)}-S_L^{(L)}\); since \(n'+L\le n\) this gives
+\(D\ge-S_n^{(L)}\), that is, \(H_1\le2S_n^{(L)}=2M_1(n+1;L)\).
+\(\square\)
+
+{\itshape \textbf{Lemma 7.2 (DIFF5).} For every \(n\ge1\),
+\(c_n^{(5)}-c_{n-1}^{(5)}\ge-1\), with equality only at \(n=2,7,10\).\par}
+
+\emph{Proof.} Since \(C_L=(1+x)B_L\) with \(B_L=C_L/(1+x)\), we have
+\(c_n^{(L)}-c_{n-1}^{(L)}=b_n-b_{n-2}\) where \(b_n=[x^n]B_L\). For
+\(L=5\), \(B_5\) counts a subset \(A\subseteq\{3,5\}\) together with a
+multiset of even parts in \(\{6,8,10\}\). Let \(g_t\) count partitions
+of \(t\) with parts in \(\{3,4,5\}\) (the even parts divided by two) and
+\(\Delta g_t=g_t-g_{t-1}\). Grouping by the sum \(a\in\{0,3,5,8\}\) of
+\(A\) gives \(b_n-b_{n-2}=\sum_{a\in\{0,3,5,8\}}\Delta g_{(n-a)/2}\),
+with terms of non-integral or negative index read as \(0\). The four
+indices are distinct, so it suffices to show \(\Delta g_1=-1\) and
+\(\Delta g_t\ge0\) for \(t\ne1\).
+
+For the tail,
+\(D(y)=\sum_t\Delta g_ty^t =(1-y)/((1-y^3)(1-y^4)(1-y^5))\) satisfies
+\((1-y^{60})D(y)=P(y)+\frac1{1-y}\) with \(\deg P\le49\). Indeed, with
+\(N(y)=(1-y^{60})(1-y)^2-(1-y^3)(1-y^4)(1-y^5)\), every root
+\(\zeta\ne1\) of the denominator satisfies exactly one of \(\zeta^3=1\),
+\(\zeta^4=1\), \(\zeta^5=1\), since \(3,4,5\) are pairwise coprime,
+hence is a simple root with \(\zeta^{60}=1\) and \(N(\zeta)=0\); at
+\(y=1\) both terms of \(N\) are \(60(1-y)^3+O((1-y)^4)\), so \(N\)
+vanishes to order at least \(4\). Thus the denominator divides \(N\),
+the quotient has degree \(50\) and is divisible by \(1-y\). Consequently
+\([y^t](1-y^{60})D(y)=1\) for \(t\ge50\), that is, \(\Delta g_t=1\) for
+\(50\le t\le59\) and \(\Delta g_t=\Delta g_{t-60}+1\) for \(t\ge60\).
+
+The remaining finite table, computed in exact integer arithmetic and
+part of the proof, is \[\begin{aligned}
+\Delta g_t\ (t=0,\dots,49):\ &1,-1,0,1,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,0,1,0,0,1,1,\\
+&0,0,1,1,0,1,0,1,1,0,1,1,0,1,1,1,0,1,1,1,1,0,1,2,0,
+\end{aligned}\] so \(\Delta g_t\ge0\) for \(t\le49\), \(t\ne1\), and the
+tail identity propagates this to all \(t\ge50\) by writing
+\(t=t_0+60k\). Equality \(c_n^{(5)}-c_{n-1}^{(5)}=-1\) occurs at \(n=2\)
+(from \(b_2-b_0=-1\)), \(n=7\) (from \(\Delta g_2+\Delta g_1\)) and
+\(n=10\) (from \(\Delta g_5+\Delta g_1\)); for \(n>10\) at most one
+summand has index \(1\) and the others are nonnegative with the stated
+indices, and a direct check of the table gives no further equality. For
+odd \(L\ge7\) the analogous denominator \(\prod_{m=r}^{2r-1}(1-y^m)\),
+\(r=(L+1)/2\), has repeated roots, for instance at \(\zeta=-1\), so this
+argument does not extend; the general difference estimate is left as an
+open problem in Section 10 and is not used. \(\square\)
+
+{\itshape \textbf{Lemma 7.3 (sharp \(H_1\) bound at \(L=5\)).}
+\(H_1\le(1+o(1))M_1(n+1;5)\) at endpoints with \(R=5\), with \(o(1)\)
+uniform in \(\tau\).\par}
+
+\emph{Proof.} Write \(D_\ell(v,m)=S_m^{(\ell)}-h(v,m)\) with
+\(h(v,m)=\sum_{i<m}[x^i]Q_v\). If the largest part \(s\) of \(v\) is odd
+with multiplicity \(t\), lower block \(v'\) and \(k=m-st\), stripping
+the top layer gives \(D_s(v,m)=c_m^{(s)}-c_k^{(s)}+D_s(v',k)\). Taking
+\(L'<s\) for the effective odd level of \(v'\), Lemma 6.3 gives
+\(S_{k-1}^{(s)}\ge S_{k-2}^{(L')}\), hence
+\(D_s(v,m)\ge c_m^{(s)}-(c_{k-1}^{(L')}+c_k^{(L')})+D_{L'}(v',k)\).
+Strip successive odd top layers \(s_0=L>s_1>\cdots\) and telescope; the
+final term is nonnegative (the empty block gives \(D=1\), and an even
+largest part is handled by C5). Discarding the nonnegative terms
+\(c_{m_i}^{(s_i)}\) gives
+\(D_L(\tau,n)\ge-\sum_i(c_{m_{i+1}-1}^{(L_i')}+c_{m_{i+1}}^{(L_i')})\).
+The shift part of Lemma 6.9 normalises each term to coefficients of
+\(C_L\) at indices \(j_i=m_{i+1}+L\le n\), and Lemma 7.2, applied at
+\(L=5\), gives \(c_{j_i-1}^{(5)}\le c_{j_i}^{(5)}+1\). It remains to
+show \(\sum_ic_{j_i}^{(5)}=o(S_n^{(5)})\) uniformly. The gaps satisfy
+\(j_i-j_{i+1}=s_{i+1}t_{i+1}\ge s_{i+1}\). Fix \(A\) and split into
+small layers (\(s_{i+1}<A\) or the last layer), at most \(A/2+1\) of
+them, each contributing \(c_{j_i}^{(5)}/S_n^{(5)}=o(1)\) uniformly
+(since \(c_{j_i}\le2^J\) and \(S_n\ge n\) when \(j_i\le J\), and Theorem
+6.12 gives \(O(J^{-2/5})\) when \(j_i>J\)), and large layers
+(\(s_{i+1}\ge A\)), whose windows \(W_i=(j_{i+1},j_i]\) are disjoint.
+Iterating Lemma 7.2, \(c_{j_i-t}^{(5)}\ge c_{j_i}^{(5)}-t\), so summing
+over \(W_i\) gives
+\(c_{j_i}^{(5)}\le A^{-1}\sum_{W_i}c^{(5)}+\ell_{i+1}/2\) where
+\(\ell_{i+1}=j_i-j_{i+1}\); the large layers contribute at most
+\(S_n^{(5)}/A+n/2\) in total. Since \(S_n^{(5)}\ge n^2/2\) for large
+\(n\) (for instance from the even parts \(6,8,10\) with bounded
+multiplicities), \(n=o(S_n^{(5)})\), and the number of layers is at most
+\(\sqrt n\), absorbing the \(+1\) terms. Thus
+\(\limsup H_1/M_1(n+1;5)\le1+1/A\) with \(A\) arbitrary. Endpoints with
+\(R\ge7\) do not need the sharp bound: the crude bound together with
+seven shifts from C9 suffices in Section 9.2, and \(R\) even, \(R=3,4\)
+and \(R=2,1\) are treated there directly. \(\square\)
+
+\section{The marked error bound, quantitative shift, and
+deficit}
+
+Write \(E(v,\rho)=F_\rho(v)-UQ_v\) and \(E_m=[x^m]E\). The goal of this
+section is the bound, for \(\ell\le k=o(m)\), \(|\rho|\le k\) and
+\(\rho\ne1^\ell\),
+\[|E_m(v,\rho)|\le(c(\rho)+o(1))M_\ell(m+3;L(v)),\tag{8.1}\] where
+\(c(\rho)=1/2\) if \(\rho=(2)\) or \(\beta(\rho)=1/2\), \(c(\rho)=1\) if
+\(\ell=1\) and \(\rho\ne(2)\), and \(c(\rho)=5/6\) otherwise for
+\(\ell\ge2\); \(E=0\) if \(\rho=1^\ell\), and \(o(1)\) is uniform in the
+parameters. In particular \(c(\rho)\le5/6\) for \(\ell\ge2\). From (8.1)
+we derive the deficit bound that the assembly consumes.
+
+\subsubsection{\texorpdfstring{8.1. Homogeneous propagation and the case
+\(\ell=1\)}{8.1. Homogeneous propagation and the case \textbackslash ell=1}}
+
+Fix \(\rho\) and let \(D=\max\rho\); write \(E^{(r)}\) for the error at
+the \(r\)-th truncation layer.
+
+{\itshape \textbf{Lemma 8.1.} For \(r>D\), \(E^{(r)}=y_r^{t_r}E^{(r-1)}\) with
+\(y_r=(-1)^{r-1}x^r\) and \(t_r=m_r(v)\). Hence
+\(E(v,\rho)=\sigma x^SE^{(\le D)}\) with \(S=\sum_{r>D}rt_r\) and
+\(\sigma=\prod_{r>D}(-1)^{(r-1)t_r}\).\par}
+
+\emph{Proof.} For \(r>D\), \(m_r(\rho)=0\), so
+\(F^{(r)}=[\sum_{a<t_r}y_r^a]C_{r-1}U+y_r^{t_r}F^{(r-1)}\) and
+\(Q^{(r)}=[\sum_{a<t_r}y_r^a]C_{r-1}+y_r^{t_r}Q^{(r-1)}\); subtracting,
+the inhomogeneous terms cancel exactly. Note the recursion is false for
+\(r<D\) with \(m_r(\rho)=0\): the expansion cannot be stripped down to
+the empty vector, and the base term stops at \(v_{<D}\). This is why the
+corrected expansion in Proposition 8.3 below has the background factor
+\(U'=U_{\rho-e_D}\), not \(U_{<D}\). \(\square\)
+
+{\itshape \textbf{Proposition 8.2 (E1).} For \(\rho=(b)\), \(b\ge2\),
+\(|E_m(v,(b))|\le(1+o(1))M_1(m+1;L(v))\) with \(o(1)\) uniform in \(v\)
+and \(b\) as \(m\to\infty\); for \(b=2\) the constant is at most
+\(1/2+o(1)\), and \(1/2\) is sharp.\par}
+
+\emph{Proof.} Let \(t=m_b(v)\), let \(Q'\) be the block below \(b\) with
+coefficients \(q'_i\), \(e=(-1)^{b-1}\), \(S=\sum_{r>b}rt_r\),
+\(N=m-S-bt\) and \(R_N=[x^N]u_bQ'\). If \(N<0\) then \(E_m=0\); if
+\(N\ge0\) then
+\[E_m(v,(b))=-\sigma e^t\bigl[t\bigl(c_N^{(b)}-q'_N\bigr)+R_N\bigr].
+\tag{8.2}\] Indeed, strip the layers above \(b\) by Lemma 8.1. Writing
+\(E_\tau\) for the error with \(b\)-multiplicity \(\tau\), we have
+\(E_0=-u_bQ'\) since \(F=0\) at \(\tau=0\), and for \(\tau\ge1\) the
+marked identity of Section 6 gives \(E_\tau=yE_{\tau-1}-y^\tau(C_b-Q')\)
+with \(y=ex^b\), by direct verification. Expanding,
+\(E_t=-y^t[u_bQ'+t(C_b-Q')]\), and taking coefficients gives (8.2).
+
+For the bound, let \(L_1=b\) if \(b\) is odd and \(b-1\) if \(b\) is
+even, and \(L=L(v)\). We use: \(c_N^{(b)}\le c_N^{(L_1)}\), since
+\((1+x^b)C_b=C_{b-1}\) for even \(b\); step monotonicity
+\(c_{i+L_1}^{(L_1)}\ge c_i^{(L_1)}\) from
+\((1-x^{L_1})C_{L_1}=C_{L_1-1}\succeq0\); and C6 in the form
+\(q'_i\le c_{i+L_1+1}^{(L_1)}\), so
+\(|R_N|\le\sum_{a\ge1}c_{N+L_1+1-ab}^{(L_1)}\). Assume \(t\ge1\), so
+\(L\ge L_1\), and write \(T_N=t(c_N^{(b)}-q'_N)+R_N\). On the positive
+side, \(tc_N^{(b)}\le\sum_{k=1}^tc_{N+kL_1}^{(L_1)}\) by step
+monotonicity; the future index set \(\mathcal F=\{N+kL_1\}\) and the
+past index set \(\mathcal P=\{N+L_1+1-ab:a\ge1\}\) are disjoint, since
+\((k-1)L_1+ab=1\) is impossible for \(a\ge1\), \(b\ge2\), and both lie
+in \([0,m]\). Hence \(tc_N^{(b)}+|R_N|\le S_m^{(L_1)}\). On the negative
+side, the interval \((N,N+bt]\) contains the \(t-1\) indices
+\(N+L_1+1+kL_1\), \(k=0,\dots,t-2\), each contributing at least
+\(q'_N\), so \(tq'_N\le\sum_{i=N+1}^{N+bt}c_i^{(L_1)}+q'_N\); and
+\(\mathcal P\) meets \((N,N+bt]\) in at most the single point \(N+1\),
+giving
+\(tq'_N+|R_N|\le S_m^{(L_1)}+c_{N+1}^{(L_1)}+c_{N+L_1+1}^{(L_1)}\).
+Finally \(S_m^{(L_1)}\le S_{m+1}^{(L)}=(1+o(1))S_m^{(L)}\) by Lemma 6.9
+and Theorem 6.12, and the remainder terms \(c_j^{(L_1)}\) are
+\(o(S_m^{(L)})\) uniformly for \(j\le m+1\) and \(L\ge L_1\): for
+\(j\le J\), \(c_j\le p(j)\le2^J\) while \(S_m\ge m\); for \(j>J\),
+Theorem 6.12 and Lemma 6.9 give \(O(J^{-2/5})\); take \(J\) large first,
+then \(m\) large. If \(t=0\) then \(E_m=-\sigma R_N\) with \(N=m-S\);
+for \(S>0\) the same argument applies, and for \(S=0\), that is
+\(\max v<b\), C6 at level \(L\) itself gives \(|E_m|\le S_m^{(L)}\)
+exactly.
+
+For \(b=2\), \(Q'=C_1\), \(q'_N=1\), \(C_2=(1+x)/(1-x^4)\),
+\(c_N^{(2)}\in\{0,1\}\) and \(|R_N|\le1\), so \(|E_m|\le t+1\); since
+\(m\ge2t\) and \(S_m^{(L)}\ge m\),
+\(|E_m|\le m/2+1=(1/2+o(1))S_m^{(L)}\). The family \(v=\{2:t\}\),
+\(m=2t+2\) gives \(|E_m|=t+1\) and \(S_m^{(1)}=2t+3\), so the constant
+\(1/2\) is sharp. \(\square\)
+
+\section{The corrected expansion and coefficient
+accounting}
+
+Let now \(\ell\ge2\), \(\rho\ne1^\ell\), \(D=\max\rho\),
+\(s=m_D(\rho)\ge1\), \(\rho'=\rho-e_D\), \(U'=U_{\rho'}\), \(t=m_D(v)\),
+\(S=\sum_{r>D}rt_r\), \(N=m-S-Dt\), \(Q'\) the block below \(D\),
+\(v_*\) the part of \(v\) below \(D\), and \(v^{(j)}\) equal to \(v_*\)
+with \(j\) parts \(D\) adjoined. If \(N<0\) then \(E_m=0\); assume
+\(N\ge0\).
+
+{\itshape \textbf{Proposition 8.3 (corrected expansion).}
+\[E_m=\pm\Bigl[E_N(v_*,\rho)
++\sum_{j=0}^{t-1}E_{N+Dj}(v^{(j)},\rho')-tB_N\Bigr],
+\qquad B_N=[x^N]U'(C_D-Q'),\] with sign determined by \(e_D=(-1)^{D-1}\)
+and \(S\); the base term is \(E(v_*,\rho)=-UQ_{v_*}\), since
+\(m_D(v_*)=0<s\) forces \(F=0\) there.\par}
+
+\emph{Proof.} Strip the layers above \(D\) by Lemma 8.1. Write
+\(E_\tau\) for the error at \(v^{(\tau)}\) and \(y=e_Dx^D\). The marked
+identity and \(Q_\tau=C_{D-1}+yQ_{\tau-1}\) give
+\(E_\tau-yE_{\tau-1}(\rho)-yE_{\tau-1}(\rho') =U'[-u_DC_{D-1}+yQ_{\tau-1}]=-U'y^\tau(C_D-Q')\),
+using \(u_D=y/(1-y)\), \(C_D=C_{D-1}/(1-y)\) and
+\(Q_{\tau-1}=C_{D-1}\sum_{a<\tau-1}y^a+y^{\tau-1}Q'\). Expanding over
+\(\tau=1,\dots,t\), the background term is the same \(-U'y^t(C_D-Q')\)
+at every step, \(t\) copies in all; the \((\ell-1)\)-order terms are
+\(y^{t-j}E_j(\rho')\) and the base term is \(y^tE_0\). Taking
+coefficients gives the formula. The background factor is
+\(U'=U_{<D}u_D^{s-1}\); for \(s\ge2\) the background term is not
+negligible and must be counted in the coefficient accounting below.
+\(\square\)
+
+The base term is bounded by Lemma 6.10, Lemma 6.6 and Lemma 6.9:
+\(|E_N(v_*,\rho)|\le\beta(\rho)[x^N]w^\ell Q_{v_*} \le\beta(\rho)M_\ell(N+2;L)\)
+with \(L=L(v)\) and \(\beta(\rho)\le1/2\). For the potential conversion
+write \(L_D=D\) if \(D\) is odd and \(D-1\) if \(D\) is even,
+\(\Phi_D(n)=M_\ell(n+12;L_D)\) and \(\Phi(m)=M_\ell(m+12;L)\). If
+\(t\ge1\) then \(L\ge L_D\) and \(\Phi_D(m-S),\Phi_D(N)\le\Phi(m)\) by
+Lemma 6.9 and monotonicity. The sparse conversion
+\[\sum_{j=0}^{t-1}M_{\ell-1}(N+Dj+11;L_D)
+\le\frac1D\bigl[\Phi_D(m-S)-\Phi_D(N)\bigr]\] holds because
+\(M_{\ell-1}(\cdot;L_D)\) is non-decreasing, so each summand is at most
+\(\frac1D\) of the sum over the interval \((N+Dj+11,N+Dj+11+D]\), these
+intervals are disjoint with union inside \((N+11,N+Dt+11]\), and
+\(\sum_{i=a+1}^bM_{\ell-1}(i;L_D)=M_\ell(b+1;L_D)-M_\ell(a+1;L_D)\). The
+\((\ell-1)\)-order terms align with this: for \(j\ge1\),
+\(L(v^{(j)})=L_D\), and for \(j=0\) Lemma 6.9 gives
+\(M_{\ell-1}(N+11;L(v_*))\le M_{\ell-1}(N+12;L_D) \le\frac1D[\Phi_D(N+D)-\Phi_D(N)]\),
+disjoint from the \(j\ge1\) blocks. The base term is at most
+\(\beta(\rho)\Phi_D(N)\).
+
+For the background term, Lemma 6.10 with \(B=|C_D-Q'|\succeq0\) and
+Lemma 6.11 at \(j=\ell-1\) give, when \(\ell\ge3\),
+\[|B_N|\le2\beta'M_{\ell-1}(N+2;L_D),\qquad\beta'=\beta(\rho'),\] hence
+\(t|B_N|\le\frac{2\beta'}D[\Phi_D(m-S)-\Phi_D(N)]\) by the same sparse
+conversion. The case \(\ell=2\), where \(j=1\) and Lemma 6.11 does not
+apply, is treated by splitting on \(D\); here \(\rho'=(b)\) and
+\(\beta'=1\).
+
+If \(D\ge8\) we use the crude factor \(3\): \([wC_D]_N\le M_1(N+1;L_D)\)
+and \([wQ']_N=H_1(v',N)\le2M_1(N+1;L(v'))\le2M_1(N+2;L_D)\) by Lemma 7.1
+and Lemma 6.9, so \([w|C_D-Q'|]_N\le3M_1(N+2;L_D)\), the background
+coefficient is \(\gamma_2=3/D\), and the total coefficient
+\(\gamma=(c_1(b)+3)/D\le4/8=1/2<5/6\), where \(c_1(b)\) is the
+\(\ell=1\) constant from Proposition 8.2 (with \(c(\rho')=0\) if
+\(\rho'=(1)\), giving \(\gamma=3/D\le3/8\)).
+
+If \(D\le7\) we obtain the factor \(2+o(1)\). The largest part \(s\) of
+\(Q'\) is at most \(6\). If \(s\) is even, C5 gives
+\(Q'\preceq C_{s-1}\) and \([wQ']_N\le M_1(N+2;L_D)\) by Lemma 6.9. If
+\(s=5\), Lemma 7.3 gives
+\(H_1\le(1+o(1))M_1(N+1;5)\le(1+o(1))M_1(N+2;L_D)\). If \(s=3\) a direct
+formula, and if \(s=1\) then \(Q'=C_1\), give the same bound. Adding
+\([wC_D]_N\le M_1(N+1;L_D)\) gives the factor \(2+o(1)\) for large
+\(N\); for bounded \(N\) the crude bound gives \(t|B_N|=O(m)\) while
+\(\Phi(m)=M_2(m+12;L)\ge\binom{m+12}2\), a ratio of \(o(1)\). The
+background coefficient is therefore \(\gamma_2=2/D+o(1)\), and the tight
+case \(\rho=(3,2)\) below is unchanged. There is no circularity: Lemma
+7.2 feeds Lemma 7.3, which feeds this \(\ell=2\) background bound, which
+feeds (8.1); Lemma 7.2 itself uses neither (8.1) nor the shift estimate
+of Section 8.3.
+
+Three exceptional sharpenings are needed. If \(D=2\) and
+\(\rho'=1^{\ell-1}\), then \(Q'=C_1\) and
+\(C_2-C_1=-(x^2+x^3)/(1-x^4)\preceq0\), so \(|B_N|\le M_{\ell-1}(N;1)\)
+and the factor \(2\) improves to \(1\). If \(\rho=(2,2)\), then
+\(B_N=[x^N]u_2(C_2-C_1)\) with \(c_i^{(2)}-1\in\{-1,0\}\) nonzero only
+for \(i\equiv2,3\pmod4\), so the sparse alternating sum gives
+\(|B_N|\le N/4+1\) and \(t|B_N|\le m^2/32+m/2\le(1/16+o(1))\Phi(m)\),
+using \(N+2t\le m\) and \(\Phi(m)\ge\binom{m+12}2\ge m^2/2\). If
+\(\rho=(3,3)\), then \(\max v'\le2\) and C5 gives \(q'_i\le1\), so
+\(|B_N|\le S_N^{(3)}+N/3\); sparse conversion gives
+\(tS_N^{(3)}\le\frac13\Phi_D(m-S)\le\frac13\Phi(m)\), and
+\(tN/3=o(\Phi(m))\) since \(\Phi(m)\ge M_2(m+12;3)\ge cm^3\) because
+\(c_i^{(3)}\ge i/6-O(1)\). Hence \(t|B_N|\le(1/3+o(1))\Phi(m)\).
+
+\textbf{Coefficient accounting.} The \((\ell-1)\)-order coefficient is
+\(\gamma_1=c(\rho')/D\) by the induction in Section 8.3 below, and the
+background coefficient is \(\gamma_2=2\beta'/D\), with the exceptions
+above. We claim \(\gamma_1+\gamma_2\le c(\rho)\) and
+\(\beta(\rho)\le c(\rho)\).
+
+If \(\rho'=1^{\ell-1}\), that is \(\rho=(D,1^{\ell-1})\), then
+\(\gamma_1=0\); for \(D\ge3\), \(\gamma_2=2/D\le2/3\le5/6\), and for
+\(D=2\) the sharpening gives \(\gamma_2=1/2=c(\rho)\).
+
+If \(\ell=2\) and \(\rho'=(b)\) with \(2\le b<D\), then
+\(\gamma=(c_1(b)+2)/D\); the case \(b=2\), \(D=3\), that is
+\(\rho=(3,2)\), gives \(\gamma=5/6\), the unique tight case, while
+\(b\ge3\), \(D\ge4\) gives \(\gamma\le3/4\). If \(\rho=(D,D)\) with
+\(D\ge4\), \(\gamma\le3/D\le3/4\); \(\rho=(3,3)\) gives
+\(\gamma\le1/3+1/3+o(1)=2/3+o(1)\); \(\rho=(2,2)\) gives
+\(\gamma\le1/4+1/16+o(1)<1/2\) with base coefficient \(\beta=1/2\). For
+\(\ell=2\), \(D\ge8\) the background coefficient is \(3/D\) and the
+total is at most \(1/2\), as shown above; the value \(2/D\) is used only
+for \(D\le7\).
+
+If \(\ell\ge3\) and \(\rho'\) is not all ones, then \(\beta'\le1/2\). If
+\(\beta'=1/2\) then \(\rho'\) is critical, \(c(\rho')=1/2\), and
+\(\gamma\le(1/2+1)/2=3/4\). If \(\beta'\le1/3\) then \(c(\rho')\le5/6\)
+and \(\gamma\le(5/6+2/3)/2=3/4\). Here \(\beta'\) is a reciprocal of an
+integer, and \(\beta'=1\) with \(\ell-1\ge2\) holds only for \(\rho'\)
+all ones, already treated. The critical values \(\beta(\rho)=1/2\) occur
+only for \(\rho=(2,1^{\ell-1})\) and \(\rho=(2,2)\), where
+\(\gamma\le1/2\) and the base coefficient is \(1/2\); otherwise
+\(\beta\le1/2\le5/6\). This completes the accounting: three copies of
+the main term will meet one copy of first-order loss and \(11/6\) copies
+of signed loss in Section 9, leaving the margin \(3-1-11/6=1/6\).
+
+\section{Uniformity, quantitative shift, and the deficit
+bound}
+
+It remains to make the \(o(1)\) in (8.1) uniform as \(\ell\) grows with
+\(m\). The required statement is
+\[\sup_{\ell\le\delta(m)m,\ |\rho|\le\delta(m)m,\ v}
+\Bigl[\frac{|E_m|}{M_\ell(m+12;L(v))}-c(\rho)\Bigr]_+
+\longrightarrow0\qquad(m\to\infty)\] for every \(\delta(m)\to0\); the
+final fixed shift \(+12\) to \(+3\) is absorbed by the shift stability
+in Theorem 6.13, uniformly for \(\ell=o(m)\). The case \(\ell=1\) is
+Proposition 8.2.
+
+\textbf{Bounded lemma.} There is an absolute constant \(C_0\) with
+\(|E_m|\le C_0M_\ell(m+12;L(v))\) for all parameters (if \(\ell>m+12\)
+then \(|\rho|\ge\ell>m\) and \(E_m=0\)).
+
+\emph{Proof.} Induct on \(\ell\). For \(\ell=1\) use the explicit bound
+in Proposition 8.2: the \(S_m^{(L_1)}\) term is at most
+\(S_{m+12}^{(L)}\) and the remainder is uniformly bounded by Theorem
+6.12. For \(\ell\ge2\), Proposition 8.3 and the potential conversion
+give, from the inductive bound
+\(|E_n(v^{(j)},\rho')|\le C_0M_{\ell-1}(n+11;L(v^{(j)}))\),
+\[|E_m|\le\beta\Phi_D(N)
++\frac{C_0+2\beta'}D[\Phi_D(m-S)-\Phi_D(N)],\] with the exceptional
+background bounds treated likewise and the \(D\ge8\), \(\ell=2\) factor
+\(3\) affecting only the choice of \(C_0\). The ratio is at most
+\(\max(\beta,(C_0+2)/2)+o(1)\le C_0\) for \(C_0\ge4\); if \(t=0\) only
+the base term occurs. \(\square\)
+
+\textbf{Excess recursion.} Put
+\(\Delta(\delta)=\limsup_{m\to\infty} \sup_{\ell\le\delta m,|\rho|\le\delta m,v} [|E_m|/\Phi(m)-c(\rho)]_+\)
+with \(\Phi(m)=M_\ell(m+12;L(v))\). The bounded lemma gives
+\(\Delta(\delta)\le C_0\), and \(\Delta\) is non-decreasing. We claim
+\(\Delta(\delta)\le\frac12\Delta(\sqrt\delta)+\varepsilon(\delta)\) with
+\(\varepsilon(\delta)\to0\) as \(\delta\to0\). Fix parameters with
+\(\kappa:=\max(\ell,|\rho|,1)\le\delta m\) and threshold
+\(T=\lceil\sqrt{\kappa m}\,\rceil\), so \(T/m\le\sqrt\delta+o(1)\) and
+\(\kappa/T\le\sqrt\delta\). In Proposition 8.3 the base term is at most
+\(\beta\Phi_D(N)\) and the background term at most
+\(\gamma_2[\Phi_D(m-S)-\Phi_D(N)]+o(\Phi(m))\). Split the
+\((\ell-1)\)-order sum at \(N+Dj\ge T\) and \(<T\). In the large part
+each term is at most \((c(\rho')+\eta)M_{\ell-1}(N+Dj+11;L(v^{(j)}))\),
+where \(\eta\) is the \((\ell-1)\)-order excess at degrees at least
+\(T\) and parameter ratio at most \(\sqrt\delta\), so
+\(\limsup\eta\le\Delta(\sqrt\delta)\); conversion bounds the large part
+by \(\frac{c(\rho')+\eta}{D}[\Phi_D(m-S)-\Phi_D(N)]\). The small part is
+at most \(\frac{C_0}{D}M_\ell(T+12;L_D)\) by the bounded lemma and
+conversion, and the growth estimate
+\(M_\ell(T+12;L_D)/\Phi(m)\le(4T/m)^{\ell-1}\) for \(T\le m/4\) --- from
+\(M_\ell(n;L)=\sum_ic_i^{(L)}\binom{n-i-1}{\ell-1}\), bounding above by
+\(S_T^{(L_D)}\binom{T+12}{\ell-1}\) and below by the range \(i\le m/2\),
+giving \(S_{m/2}^{(L)}\binom{m/2}{\ell-1}\), with
+\(S_T^{(L_D)}\le S_{T+1}^{(L)}\le S_{m/2}^{(L)}\) by Lemma 6.9 ---
+bounds it by \(4\sqrt\delta+o(1)\) for \(\ell\ge2\), \(\delta<1/16\).
+Combining the three parts with the coefficient accounting
+\(\gamma_1+\gamma_2\le c(\rho)\) and \(\beta\le c(\rho)\) gives
+\(|E_m|\le c(\rho)\Phi(m)+\frac{\eta}{D}\Phi(m) +O(\sqrt\delta)\Phi(m)+o(\Phi(m))\),
+and \(D\ge2\) gives the recursion. Hence
+\(\Delta_0:=\lim_{\delta\to0}\Delta(\delta)\) satisfies
+\(\Delta_0\le\frac12\Delta_0\), so \(\Delta_0=0\). The induction depth
+\(\ell\) growing with \(m\) is thereby resolved: each level multiplies
+the excess by at most \(1/2\) and replaces \(\delta\) by
+\(\sqrt\delta\), with the bounded lemma as the floor; \(\ell\) need not
+be fixed. This proves (8.1).
+
+We record the quantitative shift form. For odd \(L\),
+\(\max(v,\rho)\le L\), \(\sigma=\pm1\), \(\ell\le k=o(n)\) and
+\(|\rho|\le k\), \[[x^n]\bigl(x^{L+1}\mathrm{Slack}_v^\sigma\bigr)
+\le[x^n](C_LH)+\varepsilon_\ell M_\ell(n;L),\tag{8.3}\] with
+\(\varepsilon_\ell\le5/6+o(1)\) for \(\ell\ge2\) and
+\(\varepsilon_1\le1/2+o(1)\) for \(\rho=(2)\). The unquantified shift
+inequality is false in general, already at \(\ell=1\), so (8.3) with
+\(\varepsilon_\ell<1\) is the correct form. To prove (8.3), write
+\(D_\rho=[x^n](C_LU-x^{L+1}F_\rho(v))\) and
+\(D_{1^\ell}=[x^n](w^\ell C_L-x^{L+1}w^\ell Q_v)\ge0\) by C6; then (8.3)
+is equivalent to
+\(\sigma D_\rho-D_{1^\ell}\le\varepsilon_\ell M_\ell(n;L)\). With
+\(A=C_L-x^{L+1}Q_v\succeq0\) by C6 and \(E=F_\rho(v)-UQ_v\), the exact
+cancellation identity \[\sigma D_\rho-D_{1^\ell}
+=-[x^n]HA-\sigma[x^{n-L-1}]E\tag{8.4}\] holds by expansion, the \(UQ_v\)
+terms cancelling. Since \(H\succeq0\) and \(A\succeq0\),
+\(\sigma D_\rho-D_{1^\ell}\le|E_{\,n-L-1}|\); this avoids termwise
+triangle bounds, which would lose a constant larger than \(1\). If
+\(\rho=1^\ell\) then \(E=0\) and there is nothing to prove. Put
+\(m=n-L-1\); if \(m<0\) the left side is \(0\). For \(\ell=1\),
+\(\rho=(2)\): the explicit bound \(|E_m|\le m/2+1\) from Proposition 8.2
+is unconditional; if \(m\ge n/2\), (8.1) and Lemma 6.9 give
+\(|E_m|\le(1/2+o(1))M_1(m+1;L(v))\le(1/2+o(1))M_1(n;L)\), with the
+\(L=1\) ratio \(M_1(n+1;1)/M_1(n;1)=1+o(1)\); if \(m<n/2\),
+\(|E_m|\le n/4+1\le(1/4+o(1))M_1(n;L)\) since
+\(M_1(n;L)=S_{n-1}^{(L)}\ge n-1\). For \(\ell\ge2\) there are three
+cases. If \(m\ge n/2\), then \(\ell=o(m)\) and (8.1) gives
+\(|E_m|\le(c(\rho)+o(1))M_\ell(m+3;L(v))\) with
+\(M_\ell(m+3;L(v))\le M_\ell(m+4;L)\le M_\ell(n;L)\) by Lemma 6.9 and
+monotonicity, since \(m+4=n-L+3\le n\) for \(L\ge3\), and with ratio
+\(1+o(1)\) at \(L=1\). If \(m<n/2\) and \(\ell\le\sqrt m\), then for
+bounded \(m\) the bounded lemma gives \(|E_m|=O_m(1)\) against
+\(M_\ell(n;L)\ge\binom{n-1}{\ell-1}\ge n-1\), and for \(m\to\infty\),
+\(\ell=o(m)\) and (8.1) applies with the same comparison. If \(m<n/2\)
+and \(\ell>\sqrt m\), then \(E_m=0\) for \(\ell>m\), and for
+\(\sqrt m<\ell\le m\) the bounded lemma and Lemma 6.9 give
+\(|E_m|\le C_0M_\ell(m+13;L)\); comparing
+\(M_\ell(N;L)=\sum_ic_i^{(L)}\binom{N-i-1}{\ell-1}\) term by term,
+\(\binom{m+12-i}{\ell-1}/\binom{n-i-1}{\ell-1} \le[(m+12)/(n-\ell+1)]^{\ell-1}\le(2/3)^{\ell-1}\)
+for large \(n\), since \(m<n/2\) and \(\ell=o(n)\), so the ratio is at
+most \(C_0(2/3)^{\sqrt m-1}=o(1)\). Thus
+\(\varepsilon_\ell\le c(\rho)+o(1)\le5/6+o(1)\) for \(\ell\ge2\),
+proving (8.3). The shift is always applied before the truncation
+comparison: when \(m<n/2\) the comparison target is \(M_j(n;L)\), not
+\(M_j(m;L')\) at an unshifted level, and the \(d=2\), \(j=1\) branch
+uses \(M_1(N+1;L-2)\) with loss at most \(1/2+o(1)\), the extra unit
+being exactly the slack in the \(x^2\) branch of C4.
+
+Finally, the deficit bound. With \(v\) obtained from \(\tau\) by
+deleting ones, \(\sigma T_\rho^-=H_\ell-[x^n]\mathrm{Slack}_v^\sigma\),
+so \(|T_\rho^-|\le H_\ell+\text{deficit}\) where the deficit is
+\(-\min(0,[x^n]\mathrm{Slack}_v^\sigma)\). Since
+\(\mathrm{Slack}_v^\sigma=(w^\ell-\sigma U)Q_v-\sigma E\) with the first
+term coefficientwise nonnegative, the deficit is at most
+\(|E_n|\le(c(\rho)+o(1))M_\ell(n+3;L(v))\) by (8.1), and shift stability
+from Theorem 6.13 gives \[\delta_\ell\le5/6+o(1)\quad(\ell\ge2),\qquad
+\delta_1\le1+o(1),\qquad \delta_1^{(2)}\le1/2+o(1),\] where
+\(\delta_\ell\) is the supremum of the deficit ratio
+\(-\min(0,[x^n]\mathrm{Slack}_v^\sigma)/M_\ell(n;L(v))\) over
+\(\ell\le k=o(n)\), all \(v,\rho,\sigma\) and large \(n\), and
+\(\delta_1^{(2)}\) is the same quantity at \(\rho=(2)\). In particular,
+by Lemma 6.6, \[|T_\rho^-|\le H_\ell+\delta_\ell M_\ell(n;L)
+\le(1+\delta_\ell+o(1))M_\ell(n+1;L)\qquad(\ell\ge2),\tag{8.5}\] and
+\(|T_\rho^-|\le H_1+\delta_1M_1(n;L)\) for \(\ell=1\). The assembly
+needs only \(\delta_{k-1}<1\); the actual margin is
+\(1-\delta_{k-1}\ge1/6-o(1)\). The case analysis of the slack recursion
+over \((d,t,\ell)\) --- odd \(d\) with \(s_\rho=0\) or \(s_\rho\ge1\),
+even \(d\) with \(s_\rho\ge1\) and \(t=1\) or \(t\ge2\), even \(d\) with
+\(s_\rho=0\) and \(t\ge2\) or \(t=1\) --- gives the equivalent
+propagation form
+\(\delta_\ell\le\max(\varepsilon_\ell,\delta_{\ell-1}/2)+o(1)\), where
+the \(d=2\) cell contributes the factor \(1/2\): the two-step expansion
+is valid at \(d=2\), sparse summation with step \(2d=4\) gives the
+\((\ell-1)\)-order deficit at most
+\(\delta_{\ell-1}(\frac12+o(1))M_\ell(n;1)\), the non-slack term is
+absorbed exactly when \(s_\rho\ge2\) since
+\([(1-x^2)w^2-x^2(2w+1)]C_1=0\), and when \(s_\rho=1\) the remainder
+\(B_{n-1}-2B_{n-2}\) with \(B_i=\binom{i}{\ell-1}\) has negative part at
+most \(\binom{n-2}{\ell-1}=o(M_\ell(n;1))\) for \(\ell=o(n)\) (and
+\(-1=o(M_1)\) for \(\ell=1\)). We use the direct deficit bound above in
+the assembly and record (8.3) as its equivalent quantitative shift form.
+There is no hidden cycle: C4--C6, FB, P, QL, PL, LC and SM precede C9
+and C10; the crude \(H_1\) bound and Lemma 7.2 precede the sharp \(H_1\)
+bound; the corrected error bound, including the \(j=1\) background
+replacement, precedes (8.3); and (8.3) is an exact cancellation identity
+followed by a coefficient comparison at a shifted endpoint, not an
+induction hypothesis.
+
+\section{Assembly of the long-column
+strip}
+
+We prove the long-column half of Theorem 1.4. Let \(k=k(n)=o(n)\),
+\(2\le k\le k(n)\), \(\mu\vdash k\), \(\lambda=(n-k,\mu)'\) and
+\(\tau\vdash n\) arbitrary. Let \(R\) be the largest part of \(\tau\)
+and \(L\) the largest odd integer at most \(R\) (with \(L=1\) if
+\(R\le2\)). Write \(M_j=M_j(n;L)\) and
+\(\delta_{\mathrm{P1}}=\sup_{L\ \mathrm{odd},\,1\le j\le k} M_{j-1}(n;L)/M_j(n;L)\to0\)
+by Theorem 6.13, the same quantity at \(n+1\) being absorbed in the
+\(o(1)\) terms. By (2.1) it suffices to show that the bracketed quantity
+there exceeds \(S_h(\tau)\); recall \(S_h=H_1-H_0\ge2\) for \(n\ge5\) by
+Theorem 1.2, and \(f^\mu\ge1\).
+
+\subsubsection{\texorpdfstring{9.1. The case \(k\ge3\),
+\(R\ge3\)}{9.1. The case k\textbackslash ge3, R\textbackslash ge3}}
+
+The main term is bounded below by C9 (Lemma 6.5) using the first three
+shifts: \[H_k\ge\sum_{a=1}^3M_{k-1}(n-a;L)\ge(3-o(1))M_{k-1},\] since
+the fixed-shift stability
+\(M_{k-1}(n-a;L)\ge(1-a\delta_{\mathrm{P1}})M_{k-1}\) follows from
+Theorem 6.13. The first-order errors (\(b=1\)) are
+\(H_{k-1}\le M_{k-1}(n+1;L)\le(1+o(1))M_{k-1}\) by C10 (Lemma 6.6,
+applicable since \(k-1\ge2\)) and
+\(|T_{(2,1^{k-2})}^-|\le(1+\delta_{k-1}+o(1))M_{k-1} \le(11/6+o(1))M_{k-1}\)
+by (8.5) with \(\ell=k-1\ge2\) and \(\delta_{k-1}\le5/6+o(1)\). For the
+errors with \(b\ge2\), writing \(\ell=k-b\): if \(\ell\ge2\) then
+\(|T_\rho^-|\le2M_\ell(n+1;L)\) by (8.5); if \(\ell=1\) then
+\(|T_\rho^-|\le H_1+(1+o(1))M_1=O(M_1(n+1;L))\) by the crude bound Lemma
+7.1; if \(\ell=0\) then \(|T_\emptyset^-|=H_0\le H_1=O(M_1)\). The ratio
+\(M_\ell(n+1;L)/M_{k-1}\) is at most
+\((1+o(1))\delta_{\mathrm{P1}}^{\,b-1}\), a product of \(b-1\) adjacent
+ratios, and \(N_b\le2^b\), so the total \(b\ge2\) error is at most
+\(M_{k-1}\cdot O(\sum_{b\ge2}(2\delta_{\mathrm{P1}})^{b-1}) =o(M_{k-1})\)
+once \(\delta_{\mathrm{P1}}<1/4\). Also
+\(S_h\le H_1\le2M_1(n+1;L)=o(M_{k-1})\), the ratio containing at least
+one adjacent factor since \(k\ge3\). Combining with (2.1),
+\[S_{(n-k,\mu)'}(\tau)\ge
+f^\mu M_{k-1}\bigl[3-1-11/6-o(1)\bigr]
+=f^\mu M_{k-1}\bigl[1/6-o(1)\bigr]>S_h(\tau)\] for large \(n\). The
+margin is \(1/6\) of \(M_{k-1}\): three copies of the main term against
+one copy of first-order loss and \(11/6\) copies of signed loss, one
+copy from the complete-block term and \(5/6\) from the deficit
+allowance. It does not depend on any sharp constant.
+
+\subsubsection{\texorpdfstring{9.2. The case \(k=2\),
+\(R\ge3\)}{9.2. The case k=2, R\textbackslash ge3}}
+
+The two shapes give, with \(T_2=T_{(2)}^-\) and \(H_0\ge0\) by C4,
+\[S_{(n-2,2)'}(\tau)-S_h(\tau)=H_2-2H_1+H_0+T_2,\qquad
+S_{(n-2,1,1)'}(\tau)-S_h(\tau)=H_2-2H_1+2H_0-T_2,\] by the stable
+expansion (2.1) at \(k=2\). A common sufficient condition is
+\(H_2>2H_1+|T_2|\), and
+\(|T_2|\le H_1+\delta_1^{(2)}M_1\le H_1+(1/2+o(1))M_1\).
+
+If \(R\ge7\), so \(L\ge7\), C9 with seven shifts gives
+\(H_2\ge(7-o(1))M_1\); the crude bound gives
+\(2H_1\le4M_1(n+1;L)=(4+o(1))M_1\) and \(|T_2|\le(5/2+o(1))M_1\), a
+total error of \((13/2+o(1))M_1<7M_1\) with margin \(1/2\). Lemma 7.2 is
+not needed here.
+
+If \(R=5\) or \(R=6\), so \(L=5\), C9 with five shifts gives
+\(H_2\ge(5-o(1))M_1(n;5)\); the sharp bound Lemma 7.3 at \(R=5\), and C5
+giving \(H_1\le M_1(n;5)\) at \(R=6\), give \(2H_1\le(2+o(1))M_1\) and
+\(|T_2|\le(3/2+o(1))M_1\), a total error of \((7/2+o(1))M_1<5M_1\) with
+margin \(3/2\). The only genuinely tight endpoint is \(R=5\), closed by
+Lemma 7.2.
+
+If \(R=4\), so \(L=3\), C9 gives \(H_2\ge(3-o(1))M_1(n;3)\), C5 gives
+\(H_1\le M_1(n;3)\), and \(T_2=O(n)=o(M_1(n;3))\) since
+\(M_1(n;3)=n^2/12+O(n)\), leaving margin about \(1\). If \(R=3\), C9
+gives the same lower bound, \(H_1\le(1+o(1))M_1(n;3)\) by the direct
+formula below, and \(T_2=O(n)\), again margin about \(1\).
+
+The direct formulas for \(R=3,4\) are as follows. For \(R=3\),
+\(\tau=(3^t,2^u,1^v)\),
+\(T_2=\sum_{a=0}^{t-1}f(\lfloor(n-3a)/2\rfloor)+f(u)\) with
+\(f(B)=\sum_{b\le B}(-1)^bb\); pairing \(a\) with \(a+2\) gives
+\(f(B)+f(B-3)\in\{1,-2\}\), so \(|T_2|=O(n)\). The inner sum for \(H_1\)
+is \(\sum_{b\le B}(-1)^b(M-2b)\le M/2+1\) with \(M=n-3a\), and
+\(\sum_{a<t}(n-3a)/2\le n^2/12+O(n)=M_1(n;3)+O(n)\). For \(R=4\),
+decompose by \(m_4=a\): the complete-block value
+\(T_2^{\mathrm{full}}(m)\) is \(O(m)\) with difference
+\(T_2^{\mathrm{full}}(m)-T_2^{\mathrm{full}}(m-4)=O(1)\), since its
+generating function \(-x^2/((1-x^3)(1+x^2)^2(1-x))\) multiplied by
+\(1-x^4\) has only a simple pole; the alternating sum over \(a\), paired
+by parity, is \(O(n)\), and the tail term \(a=t\) is the \(R\le3\) case.
+
+\subsubsection{\texorpdfstring{9.3. The cases
+\(R\le2\)}{9.3. The cases R\textbackslash le2}}
+
+If \(R=1\), \(\tau=1^n\) and \(S_\lambda(\tau)=f^\lambda\). For \(k=2\)
+the two dimensions are \(n(n-3)/2\) and \((n-1)(n-2)/2\), both larger
+than \(n-1=S_h(\tau)\) for large \(n\). For \(k\ge3\), the stable
+expansion at \(\tau=1^n\), where \(T_\rho^-\) is nonzero only for
+\(\rho=1^\ell\) with value \(\binom n\ell\), gives
+\(S_\lambda\ge f^\mu[\binom nk-\sum_{b=1}^k2^b\binom n{k-b}]\) of order
+\((1-o(1))\binom nk\), since \(\binom n{k-b}/\binom nk\le(k/(n-k+1))^b\)
+and \(k=o(n)\); this dominates \(S_h=n-1\).
+
+If \(R=2\), \(\tau=(2^t,1^{n-2t})\),
+\(H_j=\sum_{a\le t}(-1)^a\binom{n-2a}{j}\) and
+\(T_2=\sum_{a\le t}(-1)^aa\). For \(k=2\), pair \(a=2j\) with \(a=2j+1\)
+in the two differences of Section 9.2: each pair contributes
+\(2(n-4j)-8\) and \(2(n-4j)-6\) respectively. If \(t=2q-1\) is odd the
+differences are \(2q(n-t-3)\) and \(2q(n-t-2)\); if \(t=2q\) is even the
+pairing sum plus the tail terms \(\binom v2-2v+1+t\) and
+\(\binom v2-2v+2-t\), with \(v=n-2t\), are nonnegative for \(n\ge7\) and
+positive for large \(n\), the pairing sum being of order \(t(n-t-2)\).
+For \(k\ge3\), alternating decreasing pairing gives
+\(H_k\ge\binom nk-\binom{n-2}k =\binom{n-1}{k-1}+\binom{n-2}{k-1} =(2-o(1))\binom n{k-1}\);
+also \(H_{k-1}\le\binom n{k-1}\) and
+\(|T_{(2,1^{k-2})}^-|\le(1/2+o(1))\binom n{k-1}\), since with
+\(b_a=a\binom{n-2a}{k-2}\) unimodal the alternating sum is at most
+\(\max_ab_a\) and \(b_a/\binom n{k-1}\le ye^{-y}+o(1)\le1/e+o(1)<1/2\)
+for \(y=a(k-1)/n\). The \(b\ge2\) terms are \(o(\binom n{k-1})\) by
+(8.5) at \(L=1\), where \(M_\ell(n+1;1)=\binom{n+1}\ell\) for
+\(\ell\ge2\), the \(\ell=1\) terms are \(O(n)\) and \(H_0\in\{0,1\}\);
+and \(S_h\le H_1\le n =o(\binom n{k-1})\). The margin is at least
+\(1/2\) in units of \(\binom n{k-1}\). This completes Theorem 1.4 for
+\(k\ge3\) and \(k=2\) at every \(R\).
+
+\subsubsection{\texorpdfstring{9.4. The case
+\(\kappa\le1\)}{9.4. The case \textbackslash kappa\textbackslash le1}}
+
+Write \(\kappa=\kappa(\lambda)=\min(n-\lambda_1,n-\lambda'_1)\). If
+\(\kappa=0\) then \(\lambda=(n)\), with
+\(S_\lambda(\tau)=\#\{\nu\le\tau\}\ge1\), or \(\lambda=(1^n)\), with
+\(S_\lambda(\tau)=H_0\ge0\) by C4. If \(\kappa=1\) on the long-column
+side, \(\lambda=h_n\) and \(S_h\ge2\) for \(n\ge5\) by Theorem 1.2. On
+the long-row side, \(\lambda=(n-1,1)\) has
+\(\chi^\lambda(\nu)=m_1(\nu)-1\); a negative term, where \(m_1(\nu)=0\),
+is injected into an earlier positive term by splitting the smallest part
+\(d\ge2\) into \(d\) ones, the image having \(m_1=d\), from which \(d\)
+is recovered, and contributing \(d-1\ge1\). Hence
+\(S_{(n-1,1)}(\tau)\ge0\). We claim nonnegativity only here, not
+domination over the hook row; domination for the conjugate hook would
+require a dimension lower bound that is not proved in this paper.
+
+\section{Joining the regions, scope, computation, and open
+problems}
+
+\section{Proof of Theorem 1.5}
+
+Let \(\kappa=\kappa(\lambda)\), \(r=\kappa/n\) and
+\(K(n)=\lfloor n/\sqrt{\log n}\rfloor\).
+
+If \(2\le\kappa\le K(n)\), then \(\kappa=o(n)\) uniformly: the ratio
+bound of Proposition 5.3 is monotone in \(k\), and
+\(\delta_{\mathrm{P1}}\), \(\delta_\ell\) and the error bound (8.1) are
+uniform for \(\ell,k\le K(n)\). Hence Theorem 1.4 applies, and
+\(S_\lambda(\mu)>S_h(\mu)\ge2\) for large \(n\) by Theorem 1.2. Note
+\(K(n)/n=(\log n)^{-1/2}\): on this range the long-row strip is handled
+by the asymptotic \(q\to0\), since the effective seed \(q\le1/8\)
+reaches only \(k\le n/128\), and \(K(n)\le n/128\) requires \(\log n\)
+of order \(128^2\). The joining threshold is therefore not effective.
+
+If \(\kappa\le1\), Section 9.4 gives \(S_\lambda(\mu)\ge0\) directly,
+with \(S_h\ge2\) on the hook row itself.
+
+If \(\kappa>K(n)\), then \(r>(\log n)^{-1/2}\ge A/\log n\) once
+\(\log n\ge A^2\), and Theorem 1.3 gives
+\(S_\lambda(\mu)/f^\lambda\ge r-o(r)>0\) for \(n\ge n_0\).
+
+Thus \(S_\lambda(\mu)\ge0\) for all \(\lambda,\mu\) once
+\(n\ge\max(N_{\mathrm{band}}(K),n_0,e^{A^2},5)\), where
+\(N_{\mathrm{band}}\) is determined by \(\delta_{\mathrm{P1}}(K(n))\)
+being small enough and by \(q\le1/8\); none of these quantities is made
+explicit. The interior region contributes positivity only, with no
+domination conclusion, which is all the conjecture requires there. This
+proves Theorem 1.5.
+
+\section{Scope and what is not
+claimed}
+
+The result is an asymptotic form of Conjecture 1.1, not a proof at every
+finite rank. Three effectivity gaps remain: the constant in Theorem 6.12
+and the resulting shift-stability threshold are not explicit; the
+interior constants \(A\) and \(n_0\), which depend on Roichman's
+constants, are not explicit; and the finite verification reported below
+reaches \(n\le40\), far short of any threshold the asymptotic argument
+could be made to produce. The long-row strip is the only effective part:
+\(k\le n/128\) and \(n\ge2048\) suffice there (Proposition 5.3). We do
+not claim an effective threshold, do not claim that the finite
+verification joins the asymptotic argument, and do not claim a
+domination bound for the conjugate hook \((n-1,1)\) or for interior
+rows; by symmetry no such bound follows from Theorem 1.2, since
+conjugation reverses the lexicographic order on cycle types. The sharp
+hook bound \(S_{h_n}(\mu)\ge2\) is asserted for \(n\ge5\) only; at
+\(n=3\) the values are \(2,2,1\) and at \(n=4\) they are \(3,2,1,1,2\),
+so the minimum is \(1\) in both cases.
+
+Two coefficient questions are left open and are not used. The difference
+estimate \(c_n^{(L)}-c_{n-1}^{(L)}\ge-1\) for odd \(L\ge7\) is unproved:
+the argument of Lemma 7.2 fails because the denominator
+\(\prod_{m=r}^{2r-1}(1-y^m)\), \(r=(L+1)/2\), has repeated roots, for
+instance at \(y=-1\), and no injection proof is known to us. Numerical
+checks for odd \(L\le101\) and \(n\le3000\) give global minimum \(-1\),
+supporting the general statement. Likewise the exact bound
+\(H_1\le M_1(n+1;L)\) is unproved, although it holds numerically in the
+ranges checked; this paper uses only the quantitative bounds of Section
+7. The unquantified shift inequality is false in general, already at
+\(\ell=1\), which is why (8.3) is stated with \(\varepsilon_\ell<1\).
+
+\section{Computation}
+
+Three finite computations support the text, and none of them supplies
+the asymptotic threshold. First, the 91 certificate groups of Section 3
+--- 6 groups for the L2 family and 85 parameter pairs for the G family,
+counted as \(\sum_{j=1}^9j+20\cdot2=85\) --- were verified in exact
+integer arithmetic: all groups pass, the exceptional set is empty,
+\(M\le13688\), and the minimum tail value is \(2\). The verification
+program, the certificate data in JSON form, and a README describing the
+format accompany this paper as supplementary files; the recurrences they
+check are stated in Section 3, so the certificates can be re-run
+independently. Second, an independent exhaustive computation checked
+nonnegativity of every row and every initial segment for \(n\le40\);
+this is a verification of nonnegativity, not a hook lower-bound
+statement, and it must not be read as asserting \(S_\lambda(\mu)\ge2\)
+for all rows. Third, the sharp hook-row bound \(S_{h_n}(\mu)\ge2\) was
+checked separately for \(5\le n\le54\), in agreement with Theorem 1.2.
+The finite table in the proof of Lemma 7.2 is part of that proof and is
+reproduced in the text.
+
+\section{Remarks}
+
+The margin \(1/6\) in Section 9.1 is the meeting point of the three
+constants of the paper: three shifts from C9, one copy of first-order
+loss, and \(11/6=1+5/6\) from the complete-block term plus the deficit
+allowance, whose tight case is \(\rho=(3,2)\). Any improvement of the
+deficit constant \(5/6\), or of the difference estimate to general odd
+\(L\), would widen the margin but is not needed for the asymptotic
+statement. Making the threshold effective would require explicit forms
+of Theorem 6.12 and of Roichman's constants together with a finite
+verification reaching the resulting bound; the intermediate range is at
+present uncovered, and we make no claim about it beyond \(n\le40\).
+
+The logical step behind the finite certificates of Section 3 has been
+formalised in Lean 4 (core Lean, no Mathlib, no
+\texttt{native\_decide}): if one layer satisfies
+\(f_{i-1}(n)=f_i(n)+f_{i-1}(n-d_i)\) for \(n>M\) with \(0<d_i\le M\),
+the next layer is nonnegative beyond \(M\), and the tail window
+\(M-d_i<n\le M\) is nonnegative, then the layer is nonnegative beyond
+\(M-d_i\); iterating over the step sizes gives nonnegativity on the
+whole infinite range from the finite check. The same file verifies the
+counts \(85\) and \(91\), the small tables for \(S_5\) and \(S_6\), the
+\(k=3\) base values, and the arithmetic core of the window-filling Lemma
+3.6. It does not formalise the asymptotic argument, the per-group
+coefficient arrays, or the \(n\le40\) exhaustive table, and no such
+claim is made.
+
+\section*{References}
+
+{[}1{]} A. M. Vershik and S. V. Kerov, Asymptotic theory of characters
+of the symmetric group, \emph{Functional Analysis and Its Applications}
+15(4) (1981), 246--255. DOI: 10.1007/BF01106153.
+
+{[}2{]} V. Féray and P. Śniady, Asymptotics of characters of symmetric
+groups related to Stanley character formula, \emph{Annals of
+Mathematics} 173(2) (2011), 887--906. DOI: 10.4007/annals.2011.173.2.6.
+
+{[}3{]} Y. Roichman, Upper bound on the characters of the symmetric
+groups, \emph{Inventiones Mathematicae} 125 (1996), 451--485.
+
+{[}4{]} L. Johnston, D. Kenepp, E. Nguyen, D. Paul, A. Schilling, M. C.
+Simone and R. Zhou, The immersion poset on partitions, \emph{Journal of
+Algebraic Combinatorics} 61 (2025), Article 21. DOI:
+10.1007/s10801-025-01380-z; arXiv:2404.07393.
+
+{[}5{]} A. A. Jucys, Symmetric polynomials and the center of the
+symmetric group ring, \emph{Reports on Mathematical Physics} 5 (1974),
+107--112; G. E. Murphy, A new construction of Young's seminormal
+representation of the symmetric groups, \emph{Journal of Algebra} 69
+(1981), 287--297.
+
+{[}6{]} S. Sundaram, The conjugacy action of \(S_n\) and modules induced
+from centralisers, \emph{Journal of Algebraic Combinatorics} 48 (2018),
+179--225.
+
+{[}7{]} S. Sundaram, On a positivity conjecture in the character table
+of \(S_n\), \emph{Electronic Journal of Combinatorics} 26(1) (2019),
+Paper 1.1, 43 pp.; arXiv:1808.01416.
+
+\end{document}
